@@ -22,15 +22,16 @@ describe('OrganizedTrips expiration filtering', () => {
 
 
 describe('Programme selection', () => {
-  it('contains the five newly supplied programmes before the legacy catalogue', async () => {
+  it('contains the current programmes before the legacy catalogue', async () => {
     const { trips } = await import('./OrganizedTrips');
-    expect(trips).toHaveLength(19);
+    expect(trips).toHaveLength(20);
     expect(trips.map((trip) => trip.id)).toEqual([
       'omra-ramadan-direct-fevrier-2027',
       'omra-chaabane-ramadan-direct-fevrier-2027',
       'omra-ramadan-50-jours-2027',
       'vietnam-merveilles-decembre-2026',
       'istanbul-novembre-decembre-2026',
+      'istanbul-nouvel-an-2026-2027',
       'omra-ramadan-fevrier-2027',
       'omra-chaabane-ramadan-fevrier-2027',
       'istanbul-septembre-2026-prodv26',
@@ -47,7 +48,13 @@ describe('Programme selection', () => {
       'dakhla-lagon-dunes-prodv26',
     ]);
     expect(trips.every((trip) => trip.image.startsWith('/manus-storage/'))).toBe(true);
-    expect(trips.every((trip) => trip.image.toLowerCase().endsWith('.jpg'))).toBe(true);
+    expect(trips.every((trip) => /\.(jpg|jpeg)$/i.test(trip.image))).toBe(true);
+    expect(trips.find((trip) => trip.id === 'istanbul-nouvel-an-2026-2027')).toMatchObject({
+      dates: 'Du 25/12/2026 au 01/01/2027 — 7 nuits / 8 jours',
+      endDate: '2027-01-01',
+      image: '/manus-storage/public/DVISTANBUL_344546d6.jpeg',
+      destination: 'International',
+    });
     expect(trips.filter((trip) => trip.featured).map((trip) => trip.id)).toEqual([
       'omra-ramadan-direct-fevrier-2027',
       'omra-chaabane-ramadan-direct-fevrier-2027',

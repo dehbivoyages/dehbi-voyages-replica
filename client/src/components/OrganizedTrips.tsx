@@ -121,6 +121,18 @@ export const trips: OrganizedTrip[] = [
     featured: false,
   },
   {
+    id: 'istanbul-nouvel-an-2026-2027',
+    title: 'Istanbul — Nouvel An 2026 / 2027',
+    description: 'Séjour de 7 nuits et 8 jours à Istanbul, avec vols Royal Air Maroc ou Turkish Airlines, hébergement avec petit-déjeuner et excursions optionnelles au Bosphore, à Sapanca, Masukiye et aux Îles des Princesses.',
+    dates: 'Du 25/12/2026 au 01/01/2027 — 7 nuits / 8 jours',
+    endDate: '2027-01-01',
+    image: '/manus-storage/public/DVISTANBUL_344546d6.jpeg',
+    destination: 'International',
+    price: 'À partir de 9.900 DHS',
+    highlights: ['Royal Air Maroc ou Turkish Airlines', '07 nuits à Istanbul', 'Petit-déjeuner inclus', 'Excursions et visites optionnelles'],
+    featured: false,
+  },
+  {
     id: 'omra-ramadan-fevrier-2027',
     title: 'Omra Ramadan 1448 — Février 2027',
     description: 'Programme prioritaire Dehbi Voyages avec trajet direct Tanger–Jeddah–Tanger, 4 nuits à Médine puis séjour à La Mecque, vols Saudia et accompagnement de l’agence.',
