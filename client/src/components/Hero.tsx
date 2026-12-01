@@ -11,6 +11,13 @@ type HeroMode = 'auto' | 'mohammedV' | 'port' | 'rmilat' | 'saoudienne' | 'tangi
 type HeroScene = Exclude<HeroMode, 'auto'>;
 type WeatherTone = 'clear' | 'rain' | 'night';
 
+type Monument = {
+  id: string;
+  city: string;
+  label: string;
+  image: string;
+};
+
 type WeatherCurrent = {
   temperature_2m: number;
   precipitation: number;
@@ -25,6 +32,14 @@ type WeatherStatus = {
 
 const WEATHER_ENDPOINT = 'https://api.open-meteo.com/v1/forecast?latitude=35.7595&longitude=-5.834&current=temperature_2m,precipitation,weather_code,is_day&timezone=Africa%2FCasablanca';
 const MORE_INFO_GIF = '/manus-storage/CVDV_98afd0f6.gif';
+
+const worldMonuments: Monument[] = [
+  { id: 'paris', city: 'Paris', label: 'Tour Eiffel', image: '/manus-storage/public/monument-paris_6fcca562.jpg' },
+  { id: 'new-york', city: 'New York', label: 'Statue de la Liberté', image: '/manus-storage/public/monument-new-york_2ab5b116.jpg' },
+  { id: 'london', city: 'Londres', label: 'Big Ben', image: '/manus-storage/public/monument-london_a5dad8d7.jpg' },
+  { id: 'dubai', city: 'Dubaï', label: 'Burj Khalifa', image: '/manus-storage/public/monument-dubai_1c91f2b3.jpg' },
+  { id: 'rome', city: 'Rome', label: 'Colisée', image: '/manus-storage/public/monument-rome_77e6ea29.jpg' },
+];
 
 const heroScenes: Record<HeroScene, { image: string; label: string; description: string; overlay: string; filter: string; credit: string; creditUrl: string }> = {
   mohammedV: {
@@ -100,6 +115,7 @@ const weatherLabel = (weather: WeatherCurrent): string => {
 
 const Hero = forwardRef((props, ref: any) => {
   const [mode, setMode] = useState<HeroMode>('auto');
+  const [selectedMonument, setSelectedMonument] = useState<Monument | null>(null);
   const [scheduledScene, setScheduledScene] = useState<HeroScene>(timeScene);
   const [weatherStatus, setWeatherStatus] = useState<WeatherStatus>({ label: 'Météo de Tanger en cours', temperature: null });
   const [weatherTone, setWeatherTone] = useState<WeatherTone>('clear');
@@ -216,12 +232,22 @@ const Hero = forwardRef((props, ref: any) => {
     : `Démo · ${scene.label}`;
 
   const visibleScene = heroScenes[activeScene];
+  const visibleImage = selectedMonument?.image ?? visibleScene.image;
+  const visibleLabel = selectedMonument ? `${selectedMonument.label} · ${selectedMonument.city}` : visibleScene.label;
+  const visibleDescription = selectedMonument
+    ? `Découvrez ${selectedMonument.label}, monument emblématique de ${selectedMonument.city}`
+    : visibleScene.description;
+
+  const handleModeChange = (nextMode: HeroMode) => {
+    setSelectedMonument(null);
+    setMode(nextMode);
+  };
 
   return (
     <section className="relative h-[30rem] overflow-hidden md:h-[560px]" aria-label="En-tête Dehbi Voyages">
       <div
         className={`tanger-hero-image-base absolute inset-0 bg-cover bg-center ${activeSceneIsReady ? 'is-ready' : ''}`}
-        style={{ backgroundImage: `url(${visibleScene.image})`, filter: visibleScene.filter }}
+        style={{ backgroundImage: `url(${visibleImage})`, filter: visibleScene.filter }}
         aria-hidden="true"
       />
       {leavingScene && (
@@ -241,7 +267,7 @@ const Hero = forwardRef((props, ref: any) => {
         <div className="max-w-2xl">
           <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#07111F]/45 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-white/85 backdrop-blur-sm" aria-live="polite">
             <span className={`h-2 w-2 rounded-full ${mode === 'auto' ? 'bg-[#6BFF42]' : 'bg-[#FF8C42]'}`} aria-hidden="true" />
-            {modeText}
+            {selectedMonument ? `Monument · ${visibleLabel}` : modeText}
           </div>
           <h1 className="mb-4 text-4xl font-bold text-[#FF8C42] md:text-5xl">اختر وجهتك .. وعلينا ايصالك</h1>
           <p className="mb-8 max-w-xl text-lg leading-8 text-white/95">
@@ -262,7 +288,27 @@ const Hero = forwardRef((props, ref: any) => {
           </div>
         </div>
 
-        <div className="mt-9 flex flex-wrap items-center gap-2" role="group" aria-label="Démonstration des mosquées marocaines">
+        <div className="mt-7 flex flex-wrap items-center gap-2" role="group" aria-label="Monuments internationaux">
+          <span className="mr-1 basis-full text-[10px] font-extrabold uppercase tracking-[0.16em] text-white/70 sm:basis-auto">Monuments du monde</span>
+          {worldMonuments.map((monument) => (
+            <button
+              key={monument.id}
+              type="button"
+              onClick={() => setSelectedMonument(monument)}
+              aria-pressed={selectedMonument?.id === monument.id}
+              title={`${monument.label} · ${monument.city}`}
+              className={`group relative overflow-hidden rounded-xl border px-2 py-1.5 text-left transition duration-200 hover:-translate-y-0.5 hover:scale-[1.03] focus:outline-none focus:ring-2 focus:ring-[#6BFF42] focus:ring-offset-2 focus:ring-offset-[#07111F] ${selectedMonument?.id === monument.id ? 'border-[#FFB347] ring-2 ring-[#FFB347]/70' : 'border-white/35'}`}
+            >
+              <img src={monument.image} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover opacity-70 transition duration-200 group-hover:scale-110 group-hover:opacity-90" />
+              <span className="relative z-10 block rounded-lg bg-[#07111F]/65 px-2 py-1 text-[10px] font-extrabold leading-tight text-white backdrop-blur-[2px]">
+                <span className="block">{monument.label}</span>
+                <span className="block text-[9px] font-semibold text-[#FFCF9F]">{monument.city}</span>
+              </span>
+            </button>
+          ))}
+        </div>
+
+        <div className="mt-3 flex flex-wrap items-center gap-2" role="group" aria-label="Démonstration des mosquées marocaines">
           {([
             ['auto', 'Auto 3 h'],
             ['mohammedV', 'Hassan II · Casablanca'],
@@ -274,17 +320,17 @@ const Hero = forwardRef((props, ref: any) => {
             <button
               key={value}
               type="button"
-              onClick={() => setMode(value)}
+              onClick={() => handleModeChange(value)}
               aria-pressed={mode === value}
               className={`rounded-full border px-3 py-1.5 text-xs font-bold transition focus:outline-none focus:ring-2 focus:ring-[#6BFF42] focus:ring-offset-2 focus:ring-offset-[#07111F] ${mode === value ? 'border-[#FF8C42] bg-[#FF8C42] text-white' : 'border-white/35 bg-[#07111F]/35 text-white/90 hover:border-white/70 hover:bg-white/15'}`}
             >
               {label}
             </button>
           ))}
-          <span className="ml-1 hidden text-xs text-white/70 sm:inline">{scene.description}</span>
+          <span className="ml-1 hidden text-xs text-white/70 sm:inline">{visibleDescription}</span>
         </div>
-        <a href={scene.creditUrl} target="_blank" rel="noreferrer" className="mt-3 block w-fit text-[10px] text-white/55 underline-offset-2 hover:text-white hover:underline">
-          Photo : {scene.credit}
+        <a href={selectedMonument ? undefined : scene.creditUrl} target={selectedMonument ? undefined : '_blank'} rel={selectedMonument ? undefined : 'noreferrer'} className="mt-3 block w-fit text-[10px] text-white/55 underline-offset-2 hover:text-white hover:underline">
+          {selectedMonument ? `Visuel de démonstration · ${selectedMonument.city}` : `Photo : ${scene.credit}`}
         </a>
       </div>
 
