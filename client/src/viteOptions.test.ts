@@ -11,4 +11,9 @@ describe('Vite hosted preview configuration', () => {
     const html = '<head><script type="module" src="/@vite/client"></script></head><body></body>';
     expect(removeViteClientScript(html)).not.toContain('/@vite/client');
   });
+
+  it('removes Vite client URLs carrying a query string', () => {
+    const html = '<script\n type="module"\n src="/@vite/client?direct"></script>';
+    expect(removeViteClientScript(html)).not.toContain('/@vite/client');
+  });
 });

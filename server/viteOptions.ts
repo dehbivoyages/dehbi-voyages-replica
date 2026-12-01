@@ -5,5 +5,5 @@ export const viteServerOptions = {
 } as const;
 
 export function removeViteClientScript(html: string) {
-  return html.replace(/\s*<script[^>]+src=["']\/\@vite\/client["'][^>]*><\/script>/g, '');
+  return html.replace(/\s*<script\b[^>]*\bsrc=["']\/\@vite\/client(?:\?[^"']*)?["'][^>]*><\/script>/gi, '');
 }
