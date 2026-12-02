@@ -24,7 +24,7 @@ describe('OrganizedTrips expiration filtering', () => {
 describe('Programme selection', () => {
   it('contains the current programmes before the legacy catalogue', async () => {
     const { trips } = await import('./OrganizedTrips');
-    expect(trips).toHaveLength(20);
+    expect(trips).toHaveLength(25);
     expect(trips.map((trip) => trip.id)).toEqual([
       'omra-ramadan-direct-fevrier-2027',
       'omra-chaabane-ramadan-direct-fevrier-2027',
@@ -32,6 +32,11 @@ describe('Programme selection', () => {
       'vietnam-merveilles-decembre-2026',
       'istanbul-novembre-decembre-2026',
       'istanbul-nouvel-an-2026-2027',
+      'omra-rajab-24-dec-2026-6-jan-2027',
+      'omra-rajab-direct-24-dec-2026-6-jan-2027',
+      'omra-rajab-11-24-dec-2026',
+      'omratan-rabat-dec-2026-jan-2027',
+      'omra-saoudia-15-28-dec-2026',
       'omra-ramadan-fevrier-2027',
       'omra-chaabane-ramadan-fevrier-2027',
       'istanbul-septembre-2026-prodv26',
@@ -52,9 +57,17 @@ describe('Programme selection', () => {
     expect(trips.find((trip) => trip.id === 'istanbul-nouvel-an-2026-2027')).toMatchObject({
       dates: 'Du 25/12/2026 au 01/01/2027 — 7 nuits / 8 jours',
       endDate: '2027-01-01',
-      image: '/manus-storage/public/DVISTANBUL_344546d6.jpeg',
+      image: '/manus-storage/public/istanbul-nouvel-an-2026-2027_96dc06fc.jpeg',
       destination: 'International',
     });
+    const zipTripIds = [
+      'omra-rajab-24-dec-2026-6-jan-2027',
+      'omra-rajab-direct-24-dec-2026-6-jan-2027',
+      'omra-rajab-11-24-dec-2026',
+      'omratan-rabat-dec-2026-jan-2027',
+      'omra-saoudia-15-28-dec-2026',
+    ];
+    expect(zipTripIds.every((id) => trips.some((trip) => trip.id === id))).toBe(true);
     expect(trips.filter((trip) => trip.featured).map((trip) => trip.id)).toEqual([
       'omra-ramadan-direct-fevrier-2027',
       'omra-chaabane-ramadan-direct-fevrier-2027',

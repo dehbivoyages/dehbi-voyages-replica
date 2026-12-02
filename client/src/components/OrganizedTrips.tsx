@@ -126,10 +126,70 @@ export const trips: OrganizedTrip[] = [
     description: 'Séjour de 7 nuits et 8 jours à Istanbul, avec vols Royal Air Maroc ou Turkish Airlines, hébergement avec petit-déjeuner et excursions optionnelles au Bosphore, à Sapanca, Masukiye et aux Îles des Princesses.',
     dates: 'Du 25/12/2026 au 01/01/2027 — 7 nuits / 8 jours',
     endDate: '2027-01-01',
-    image: '/manus-storage/public/DVISTANBUL_344546d6.jpeg',
+    image: '/manus-storage/public/istanbul-nouvel-an-2026-2027_96dc06fc.jpeg',
     destination: 'International',
     price: 'À partir de 9.900 DHS',
     highlights: ['Royal Air Maroc ou Turkish Airlines', '07 nuits à Istanbul', 'Petit-déjeuner inclus', 'Excursions et visites optionnelles'],
+    featured: false,
+  },
+  {
+    id: 'omra-rajab-24-dec-2026-6-jan-2027',
+    title: 'Omra Rajab 1448 — Économique · Décembre 2026',
+    description: 'Omra de 13 nuits avec départ de Casablanca vers Médine via Jeddah, 4 nuits à Médine et 9 nuits à La Mecque, avec plusieurs formules d’hébergement.',
+    dates: 'Du 24/12/2026 au 06/01/2027 — 13 nuits',
+    endDate: '2027-01-06',
+    image: '/manus-storage/public/omra-rajab-24-dec-2026-6-jan-2027_4ed9fde0.jpeg',
+    destination: 'Moyen-Orient',
+    price: 'À partir de 15.700 DHS',
+    highlights: ['Saudia via Jeddah', '04 nuits à Médine', '09 nuits à La Mecque', 'Formules économique et touristique'],
+    featured: false,
+  },
+  {
+    id: 'omra-rajab-direct-24-dec-2026-6-jan-2027',
+    title: 'Omra Rajab 1448 — Direct Tanger · Décembre 2026',
+    description: 'Omra directe de 14 nuits au départ de Tanger vers Médine, avec retour de Jeddah vers Tanger et plusieurs formules d’hébergement à Médine et La Mecque.',
+    dates: 'Du 24/12/2026 au 06/01/2027 — 14 nuits',
+    endDate: '2027-01-06',
+    image: '/manus-storage/public/omra-rajab-direct-24-dec-2026-6-jan-2027_afa9552d.jpeg',
+    destination: 'Moyen-Orient',
+    price: 'À partir de 17.000 DHS',
+    highlights: ['Départ direct depuis Tanger', '04 nuits à Médine', '10 nuits à La Mecque', 'Transport et accompagnement inclus'],
+    featured: false,
+  },
+  {
+    id: 'omra-rajab-11-24-dec-2026',
+    title: 'Omra Rajab 1448 — Décembre 2026',
+    description: 'Séjour de 13 nuits avec vol direct Royal Air Maroc depuis Casablanca vers Médine, 4 nuits à Médine et 9 nuits à La Mecque, avec formules économique, moyenne et touristique.',
+    dates: 'Du 11/12/2026 au 24/12/2026 — 13 nuits',
+    endDate: '2026-12-24',
+    image: '/manus-storage/public/omra-rajab-11-24-dec-2026_2608e66c.jpeg',
+    destination: 'Moyen-Orient',
+    price: 'À partir de 17.900 DHS',
+    highlights: ['Royal Air Maroc direct', '04 nuits à Médine', '09 nuits à La Mecque', 'Formules selon budget'],
+    featured: false,
+  },
+  {
+    id: 'omratan-rabat-dec-2026-jan-2027',
+    title: 'Deux Omra en un voyage — Rajab 1448',
+    description: 'Deux départs pour réaliser deux Omra au même voyage, avec départs depuis Rabat vers Jeddah, étapes à Médine et La Mecque et formules économiques ou touristiques.',
+    dates: 'Départ 1 : 19/12/2026–02/01/2027 · Départ 2 : 26/12/2026–09/01/2027',
+    endDate: '2027-01-09',
+    image: '/manus-storage/public/omratan-rabat-dec-2026-jan-2027_f2e7c22d.jpeg',
+    destination: 'Moyen-Orient',
+    price: 'À partir de 13.900 DHS',
+    highlights: ['Deux Omra dans un seul voyage', 'Départs depuis Rabat', 'Médine et La Mecque', 'Vol Flynas et accompagnement'],
+    featured: false,
+  },
+  {
+    id: 'omra-saoudia-15-28-dec-2026',
+    title: 'Omra directe Saudia — Décembre 2026',
+    description: 'Programme direct avec Saudia vers Médine, 5 nuits à Médine et 8 nuits à La Mecque, avec hébergements et transferts inclus selon la formule choisie.',
+    dates: 'Du 15/12/2026 au 28/12/2026 — 13 nuits',
+    endDate: '2026-12-28',
+    image: '/manus-storage/public/omra-saoudia-15-28-dec-2026_68ee1b6f.jpeg',
+    destination: 'Moyen-Orient',
+    price: 'À partir de 17.500 DHS',
+    highlights: ['Vol Saudia direct', '05 nuits à Médine', '08 nuits à La Mecque', 'Hôtels et transferts inclus'],
     featured: false,
   },
   {
@@ -386,7 +446,7 @@ export default function OrganizedTrips() {
       id="organized-trips"
       className="relative py-16 md:py-20"
       style={{
-        backgroundImage: 'url(https://d2xsxph8kpxj0f.cloudfront.net/310519663591781073/ViXFFkRctWTJLPBgidN9PC/world_destinations-J3U2HM7NeytZKeXb2Q8b4R.webp)',
+        backgroundImage: 'url(/manus-storage/public/organized-trips-pixel-nature_4eb7323e.jpg)',
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundAttachment: 'fixed',
@@ -398,11 +458,6 @@ export default function OrganizedTrips() {
           <p className="mb-3 text-sm font-bold uppercase tracking-[0.24em] text-[#6BFF42]">Sélection Dehbi Voyages</p>
           <h2 className="mb-4 font-['Playfair_Display'] text-4xl font-bold md:text-5xl">Voyages Organisés</h2>
           <p className="text-base leading-7 text-white/80 md:text-lg">Découvrez les nouvelles offres internationales, spirituelles et culturelles dans un format clair et confortable.</p>
-        </div>
-
-        <div className="mx-auto mb-8 max-w-4xl rounded-2xl border border-[#FFB347]/70 bg-gradient-to-r from-[#10213f]/95 via-[#173d45]/95 to-[#10213f]/95 px-5 py-4 text-center text-white shadow-[0_0_32px_rgba(255,179,71,0.28)]">
-          <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-[#FFD27A]">Deux programmes prioritaires · Réservations ouvertes</p>
-          <p className="mt-1 text-sm leading-6 text-white/85">Omra Chaabane + Ramadan direct et Omra Ramadan direct — Février 2027 sont mis en avant. Les autres programmes conservent un style normal.</p>
         </div>
 
         <div className="mx-auto mb-5 flex max-w-2xl items-center gap-3 rounded-2xl border border-white/20 bg-white/95 px-4 py-3 shadow-xl shadow-black/15">
