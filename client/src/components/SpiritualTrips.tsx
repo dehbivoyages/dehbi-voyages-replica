@@ -41,20 +41,20 @@ export default function SpiritualTrips() {
   const [selectedVideo, setSelectedVideo] = useState<string | null>(null);
 
   return (
-    <section id="spirituel" lang="ar" dir="rtl" className="section-padding spiritual-arabic-section bg-[#2F6B4F]">
+    <section id="spirituel" lang="ar" dir="rtl" className="section-padding spiritual-arabic-section bg-white">
       <div className="container mx-auto px-4">
         <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-3">
+          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-3">
             {spiritualSectionCopy.title}
           </h2>
-          <p className="text-white/85 text-lg">
+          <p className="text-muted-foreground text-lg">
             {spiritualSectionCopy.subtitle}
           </p>
         </div>
 
         <div className="grid md:grid-cols-3 gap-6">
           {spiritualTrips.map((trip, index) => (
-            <div key={index} className="card-bordered overflow-hidden">
+            <div key={index} className="card-bordered overflow-hidden !border-[#2F6B4F] !bg-[#2F6B4F] text-white">
               {/* Vidéo */}
               <div
                 className="relative mb-4 bg-black rounded-lg overflow-hidden h-40 group cursor-pointer"
@@ -72,21 +72,21 @@ export default function SpiritualTrips() {
                 </div>
               </div>
 
-              <h3 className="text-xl font-bold text-foreground mb-3">
+              <h3 className="text-xl font-bold text-white mb-3">
                 {trip.title}
               </h3>
-              <p className="text-muted-foreground text-sm mb-6 leading-8">
+              <p className="text-white/85 text-sm mb-6 leading-8">
                 {trip.description}
               </p>
               <ul className="space-y-3 mb-6">
                 {trip.features.map((feature, i) => (
                   <li key={i} className="flex items-center gap-2 text-sm">
                     <CheckCircle2 size={16} className="text-primary flex-shrink-0" />
-                    <span className="text-foreground">{feature}</span>
+                    <span className="text-white">{feature}</span>
                   </li>
                 ))}
               </ul>
-              <button type="button" className="btn-primary w-full" onClick={openReservationDialog}>
+              <button type="button" className="w-full rounded-lg bg-white px-6 py-2 font-semibold text-[#2F6B4F] transition-all hover:bg-white/90 active:scale-95" onClick={openReservationDialog}>
                 {spiritualSectionCopy.reserve}
               </button>
             </div>
