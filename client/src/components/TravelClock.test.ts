@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { sceneForTangierHour } from './Hero';
-import { ADDITIONAL_WORLD_CLOCKS, formatClock, formatDate, formatHijriDate, formatWorldClock, getDisplayInstant, WORLD_CLOCKS } from './TravelClock';
+import { ADDITIONAL_WORLD_CLOCKS, formatClock, formatClockForTimeZone, formatDate, formatHijriDate, formatWorldClock, getDisplayInstant, PARIS_CLOCK, WORLD_CLOCKS } from './TravelClock';
 import travelClockSource from './TravelClock.tsx?raw';
 
 describe('TravelClock', () => {
@@ -33,6 +33,12 @@ describe('TravelClock', () => {
     expect(travelClockSource).toContain('palm?: boolean');
     expect(travelClockSource).toContain('joined?: boolean');
     expect(travelClockSource).toContain("bg-[#2F6B4F] text-white");
+  });
+
+  it('supports Paris as the second analog clock timezone', () => {
+    expect(PARIS_CLOCK).toMatchObject({ label: 'Paris · France', timeZone: 'Europe/Paris' });
+    expect(formatClockForTimeZone(instant, PARIS_CLOCK.timeZone)).toMatch(/^11:23:25$/);
+    expect(travelClockSource).toContain('primaryClock?:');
   });
 });
 

@@ -3,6 +3,9 @@ import { useEffect, useState } from 'react';
 
 const MOROCCO_TIME_ZONE = 'Africa/Casablanca';
 
+export const MOROCCO_CLOCK = { label: 'Maroc · Africa/Casablanca', timeZone: MOROCCO_TIME_ZONE } as const;
+export const PARIS_CLOCK = { label: 'Paris · France', timeZone: 'Europe/Paris' } as const;
+
 export const WORLD_CLOCKS = [
   { code: 'PAR', city: 'Paris', timeZone: 'Europe/Paris' },
   { code: 'LON', city: 'Londres', timeZone: 'Europe/London' },
@@ -22,8 +25,12 @@ export function getDisplayInstant(date: Date) {
 }
 
 export function formatClock(date: Date) {
+  return formatClockForTimeZone(date, MOROCCO_TIME_ZONE);
+}
+
+export function formatClockForTimeZone(date: Date, timeZone: string) {
   return new Intl.DateTimeFormat('fr-FR', {
-    timeZone: MOROCCO_TIME_ZONE,
+    timeZone,
     hour: '2-digit',
     minute: '2-digit',
     second: '2-digit',
@@ -42,8 +49,12 @@ export function formatWorldClock(date: Date, timeZone: string) {
 }
 
 export function formatDate(date: Date) {
+  return formatDateForTimeZone(date, MOROCCO_TIME_ZONE);
+}
+
+export function formatDateForTimeZone(date: Date, timeZone: string) {
   return new Intl.DateTimeFormat('fr-FR', {
-    timeZone: MOROCCO_TIME_ZONE,
+    timeZone,
     day: '2-digit',
     month: '2-digit',
     year: 'numeric',
@@ -51,8 +62,12 @@ export function formatDate(date: Date) {
 }
 
 export function formatHijriDate(date: Date) {
+  return formatHijriDateForTimeZone(date, MOROCCO_TIME_ZONE);
+}
+
+export function formatHijriDateForTimeZone(date: Date, timeZone: string) {
   return new Intl.DateTimeFormat('fr-FR-u-ca-islamic-umalqura', {
-    timeZone: MOROCCO_TIME_ZONE,
+    timeZone,
     day: '2-digit',
     month: '2-digit',
     year: 'numeric',
@@ -64,9 +79,10 @@ interface TravelClockProps {
   worldClocks?: readonly { code: string; city: string; timeZone: string }[];
   palm?: boolean;
   joined?: boolean;
+  primaryClock?: typeof MOROCCO_CLOCK | typeof PARIS_CLOCK;
 }
 
-export default function TravelClock({ className = '', worldClocks = WORLD_CLOCKS, palm = false, joined = false }: TravelClockProps) {
+export default function TravelClock({ className = '', worldClocks = WORLD_CLOCKS, palm = false, joined = false, primaryClock = MOROCCO_CLOCK }: TravelClockProps) {
   const [now, setNow] = useState(() => new Date());
 
   useEffect(() => {
@@ -75,7 +91,7 @@ export default function TravelClock({ className = '', worldClocks = WORLD_CLOCKS
   }, []);
 
   const displayNow = getDisplayInstant(now);
-  const [hours, minutes, seconds] = formatClock(displayNow).split(':').map(Number);
+  const [hours, minutes, seconds] = formatClockForTimeZone(displayNow, primaryClock.timeZone).split(':').map(Number);
   const hourAngle = ((hours % 12) * 30) + (minutes * 0.5);
   const minuteAngle = (minutes * 6) + (seconds * 0.1);
   const secondAngle = seconds * 6;
@@ -84,7 +100,7 @@ export default function TravelClock({ className = '', worldClocks = WORLD_CLOCKS
     <div
       className={`grid min-h-[72px] gap-3 rounded-2xl border px-3.5 py-3 shadow-lg ring-1 md:scale-[0.7] md:origin-center md:-my-3 md:grid-cols-[minmax(190px,1fr)_minmax(245px,1.25fr)] ${palm ? 'border-[#2F6B4F] bg-[#2F6B4F] text-white shadow-[#2F6B4F]/30 ring-[#BFFFAE]/20' : 'border-[#2F6B4F]/35 bg-[#9BDCF8] text-[#073B5C] shadow-[#2F6B4F]/20 ring-[#FF8C42]/20 dark:border-[#6BFF42]/45 dark:bg-[#185A7A] dark:text-white dark:ring-[#6BFF42]/10'} ${className}`}
       style={joined ? { scale: 1 } : undefined}
-      aria-label={`Heure du Maroc et quatre horloges mondiales synchronisées : ${worldClocks.map((clock) => clock.city).join(', ')}`}
+      aria-label={`Horloge ${primaryClock.label} et quatre horloges mondiales synchronisées : ${worldClocks.map((clock) => clock.city).join(', ')}`}
       data-time-zone={MOROCCO_TIME_ZONE}
     >
       <span className="flex min-w-0 items-center gap-3">
@@ -99,11 +115,11 @@ export default function TravelClock({ className = '', worldClocks = WORLD_CLOCKS
           <span className="absolute left-1/2 top-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#D99A2B]" aria-hidden="true" />
         </span>
           <span className="min-w-0 flex-1">
-          <span className={`flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.14em] ${palm ? 'text-[#BFFFAE]' : 'text-[#2F6B4F] dark:text-[#BFFFAE]'}`}><Clock3 size={12} aria-hidden="true" /> Maroc · Africa/Casablanca</span>
-          <span className={`mt-1 block font-mono text-[20px] font-extrabold leading-none tracking-[0.08em] tabular-nums ${palm ? 'text-white' : 'text-[#073B5C] dark:text-[#FFF1C7]'}`}>{formatClock(displayNow)}</span>
+          <span className={`flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.14em] ${palm ? 'text-[#BFFFAE]' : 'text-[#2F6B4F] dark:text-[#BFFFAE]'}`}><Clock3 size={12} aria-hidden="true" /> {primaryClock.label}</span>
+          <span className={`mt-1 block font-mono text-[20px] font-extrabold leading-none tracking-[0.08em] tabular-nums ${palm ? 'text-white' : 'text-[#073B5C] dark:text-[#FFF1C7]'}`}>{formatClockForTimeZone(displayNow, primaryClock.timeZone)}</span>
           <span className="mt-2 grid gap-1 text-[11px] font-semibold leading-tight">
-            <span className={`rounded-md border px-2 py-1 ${palm ? 'border-white/25 bg-white/15 text-white' : 'border-[#2F6B4F]/25 bg-white/35 text-[#073B5C] dark:bg-white/5 dark:text-[#FFF8E8]'}`}>{formatDate(displayNow)}</span>
-            <span className={`rounded-md border px-2 py-1 ${palm ? 'border-white/25 bg-white/15 text-[#D7FFCA]' : 'border-[#2F6B4F]/25 bg-white/35 text-[#14532D] dark:bg-white/5 dark:text-[#D7FFCA]'}`}>{formatHijriDate(displayNow)}</span>
+            <span className={`rounded-md border px-2 py-1 ${palm ? 'border-white/25 bg-white/15 text-white' : 'border-[#2F6B4F]/25 bg-white/35 text-[#073B5C] dark:bg-white/5 dark:text-[#FFF8E8]'}`}>{formatDateForTimeZone(displayNow, primaryClock.timeZone)}</span>
+            <span className={`rounded-md border px-2 py-1 ${palm ? 'border-white/25 bg-white/15 text-[#D7FFCA]' : 'border-[#2F6B4F]/25 bg-white/35 text-[#14532D] dark:bg-white/5 dark:text-[#D7FFCA]'}`}>{formatHijriDateForTimeZone(displayNow, primaryClock.timeZone)}</span>
           </span>
         </span>
       </span>

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Menu, Moon, Sun, X } from 'lucide-react';
 import { Switch } from '@/components/ui/switch';
 import { useTheme } from '@/contexts/ThemeContext';
-import TravelClock, { ADDITIONAL_WORLD_CLOCKS } from './TravelClock';
+import TravelClock, { ADDITIONAL_WORLD_CLOCKS, PARIS_CLOCK } from './TravelClock';
 
 /**
  * Direction artistique : en-tête lumineux, précis et premium, enrichi d’un contrôle
@@ -110,7 +110,7 @@ export default function Header({ onReserveClick }: HeaderProps) {
           <div className="hidden min-w-0 justify-self-center border-t border-[#FFB347]/30 pt-2 md:col-span-4 md:row-start-2 md:flex md:w-full md:justify-center dark:border-[#9BDCF8]/30">
             <div className="grid w-full max-w-[980px] grid-cols-2 items-stretch overflow-hidden rounded-2xl border border-[#2F6B4F]/35 shadow-lg shadow-[#2F6B4F]/20 ring-1 ring-[#FF8C42]/20 dark:border-[#6BFF42]/45 dark:ring-[#6BFF42]/10">
               <TravelClock className="w-full md:my-0 md:rounded-none md:border-0 md:shadow-none md:ring-0" joined />
-              <TravelClock className="w-full md:my-0 md:rounded-none md:border-0 md:shadow-none md:ring-0" worldClocks={ADDITIONAL_WORLD_CLOCKS} palm joined />
+              <TravelClock className="w-full md:my-0 md:rounded-none md:border-0 md:shadow-none md:ring-0" worldClocks={ADDITIONAL_WORLD_CLOCKS} palm joined primaryClock={PARIS_CLOCK} />
             </div>
           </div>
 
