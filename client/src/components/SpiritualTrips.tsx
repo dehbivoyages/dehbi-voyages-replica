@@ -41,13 +41,13 @@ export default function SpiritualTrips() {
   const [selectedVideo, setSelectedVideo] = useState<string | null>(null);
 
   return (
-    <section id="spirituel" lang="ar" dir="rtl" className="section-padding spiritual-arabic-section bg-white">
+    <section id="spirituel" lang="ar" dir="rtl" className="section-padding spiritual-arabic-section bg-[#2F6B4F]">
       <div className="container mx-auto px-4">
         <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-3">
+          <h2 className="text-3xl md:text-4xl font-bold text-white mb-3">
             {spiritualSectionCopy.title}
           </h2>
-          <p className="text-muted-foreground text-lg">
+          <p className="text-white/85 text-lg">
             {spiritualSectionCopy.subtitle}
           </p>
         </div>
