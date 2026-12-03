@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { sceneForTangierHour } from './Hero';
 import { ADDITIONAL_WORLD_CLOCKS, formatClock, formatDate, formatHijriDate, formatWorldClock, getDisplayInstant, WORLD_CLOCKS } from './TravelClock';
+import travelClockSource from './TravelClock.tsx?raw';
 
 describe('TravelClock', () => {
   const instant = new Date('2026-09-01T09:23:25.000Z');
@@ -26,6 +27,12 @@ describe('TravelClock', () => {
     expect(ADDITIONAL_WORLD_CLOCKS.map((clock) => clock.code)).toEqual(['BKK', 'TYO', 'SCL', 'BSB']);
     expect(formatWorldClock(instant, 'Asia/Tokyo')).toMatch(/^18:23:25$/);
     expect(formatWorldClock(instant, 'America/Sao_Paulo')).toMatch(/^06:23:25$/);
+  });
+
+  it('supports the Palm Green theme for the joined clock board', () => {
+    expect(travelClockSource).toContain('palm?: boolean');
+    expect(travelClockSource).toContain('joined?: boolean');
+    expect(travelClockSource).toContain("bg-[#2F6B4F] text-white");
   });
 });
 

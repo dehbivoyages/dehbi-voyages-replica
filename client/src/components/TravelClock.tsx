@@ -62,9 +62,11 @@ export function formatHijriDate(date: Date) {
 interface TravelClockProps {
   className?: string;
   worldClocks?: readonly { code: string; city: string; timeZone: string }[];
+  palm?: boolean;
+  joined?: boolean;
 }
 
-export default function TravelClock({ className = '', worldClocks = WORLD_CLOCKS }: TravelClockProps) {
+export default function TravelClock({ className = '', worldClocks = WORLD_CLOCKS, palm = false, joined = false }: TravelClockProps) {
   const [now, setNow] = useState(() => new Date());
 
   useEffect(() => {
@@ -80,7 +82,8 @@ export default function TravelClock({ className = '', worldClocks = WORLD_CLOCKS
 
   return (
     <div
-      className={`grid min-h-[72px] gap-3 rounded-2xl border border-[#2F6B4F]/35 bg-[#9BDCF8] px-3.5 py-3 text-[#073B5C] shadow-lg shadow-[#2F6B4F]/20 ring-1 ring-[#FF8C42]/20 dark:border-[#6BFF42]/45 dark:bg-[#185A7A] dark:text-white dark:ring-[#6BFF42]/10 md:scale-[0.7] md:origin-center md:-my-3 md:grid-cols-[minmax(190px,1fr)_minmax(245px,1.25fr)] ${className}`}
+      className={`grid min-h-[72px] gap-3 rounded-2xl border px-3.5 py-3 shadow-lg ring-1 md:scale-[0.7] md:origin-center md:-my-3 md:grid-cols-[minmax(190px,1fr)_minmax(245px,1.25fr)] ${palm ? 'border-[#2F6B4F] bg-[#2F6B4F] text-white shadow-[#2F6B4F]/30 ring-[#BFFFAE]/20' : 'border-[#2F6B4F]/35 bg-[#9BDCF8] text-[#073B5C] shadow-[#2F6B4F]/20 ring-[#FF8C42]/20 dark:border-[#6BFF42]/45 dark:bg-[#185A7A] dark:text-white dark:ring-[#6BFF42]/10'} ${className}`}
+      style={joined ? { scale: 1 } : undefined}
       aria-label={`Heure du Maroc et quatre horloges mondiales synchronisées : ${worldClocks.map((clock) => clock.city).join(', ')}`}
       data-time-zone={MOROCCO_TIME_ZONE}
     >
@@ -95,20 +98,20 @@ export default function TravelClock({ className = '', worldClocks = WORLD_CLOCKS
           <span className="absolute left-1/2 top-1/2 h-[20px] w-px origin-bottom bg-[#2F6B4F]" style={{ transform: `translate(-50%, -100%) rotate(${secondAngle}deg)` }} aria-hidden="true" />
           <span className="absolute left-1/2 top-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#D99A2B]" aria-hidden="true" />
         </span>
-        <span className="min-w-0 flex-1">
-          <span className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[#2F6B4F] dark:text-[#BFFFAE]"><Clock3 size={12} aria-hidden="true" /> Maroc · Africa/Casablanca</span>
-          <span className="mt-1 block font-mono text-[20px] font-extrabold leading-none tracking-[0.08em] text-[#073B5C] tabular-nums dark:text-[#FFF1C7]">{formatClock(displayNow)}</span>
+          <span className="min-w-0 flex-1">
+          <span className={`flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.14em] ${palm ? 'text-[#BFFFAE]' : 'text-[#2F6B4F] dark:text-[#BFFFAE]'}`}><Clock3 size={12} aria-hidden="true" /> Maroc · Africa/Casablanca</span>
+          <span className={`mt-1 block font-mono text-[20px] font-extrabold leading-none tracking-[0.08em] tabular-nums ${palm ? 'text-white' : 'text-[#073B5C] dark:text-[#FFF1C7]'}`}>{formatClock(displayNow)}</span>
           <span className="mt-2 grid gap-1 text-[11px] font-semibold leading-tight">
-            <span className="rounded-md border border-[#2F6B4F]/25 bg-white/35 px-2 py-1 text-[#073B5C] dark:bg-white/5 dark:text-[#FFF8E8]">{formatDate(displayNow)}</span>
-            <span className="rounded-md border border-[#2F6B4F]/25 bg-white/35 px-2 py-1 text-[#14532D] dark:bg-white/5 dark:text-[#D7FFCA]">{formatHijriDate(displayNow)}</span>
+            <span className={`rounded-md border px-2 py-1 ${palm ? 'border-white/25 bg-white/15 text-white' : 'border-[#2F6B4F]/25 bg-white/35 text-[#073B5C] dark:bg-white/5 dark:text-[#FFF8E8]'}`}>{formatDate(displayNow)}</span>
+            <span className={`rounded-md border px-2 py-1 ${palm ? 'border-white/25 bg-white/15 text-[#D7FFCA]' : 'border-[#2F6B4F]/25 bg-white/35 text-[#14532D] dark:bg-white/5 dark:text-[#D7FFCA]'}`}>{formatHijriDate(displayNow)}</span>
           </span>
         </span>
       </span>
 
-      <div className="grid grid-cols-2 gap-1.5 border-t border-[#2F6B4F]/25 pt-2 md:border-l md:border-t-0 md:pl-3 md:pt-0">
+      <div className={`grid grid-cols-2 gap-1.5 border-t pt-2 md:border-l md:border-t-0 md:pl-3 md:pt-0 ${palm ? 'border-white/25' : 'border-[#2F6B4F]/25'}`}>
         {worldClocks.map((clock) => (
-          <span key={clock.code} className="rounded-md border border-[#073B5C]/20 bg-[#E9F8FF]/70 px-2 py-1.5 text-[#073B5C] shadow-sm dark:border-white/20 dark:bg-[#0E4059]/70 dark:text-white">
-            <span className="flex items-center justify-between gap-2 text-[8px] font-black uppercase tracking-[0.12em] text-[#2F6B4F] dark:text-[#BFFFAE]"><span>{clock.code}</span><span className="h-1.5 w-1.5 rounded-full bg-[#FF8C42]" aria-hidden="true" /></span>
+          <span key={clock.code} className={`rounded-md border px-2 py-1.5 shadow-sm ${palm ? 'border-white/25 bg-white/15 text-white' : 'border-[#073B5C]/20 bg-[#E9F8FF]/70 text-[#073B5C] dark:border-white/20 dark:bg-[#0E4059]/70 dark:text-white'}`}>
+            <span className={`flex items-center justify-between gap-2 text-[8px] font-black uppercase tracking-[0.12em] ${palm ? 'text-[#BFFFAE]' : 'text-[#2F6B4F] dark:text-[#BFFFAE]'}`}><span>{clock.code}</span><span className="h-1.5 w-1.5 rounded-full bg-[#FF8C42]" aria-hidden="true" /></span>
             <span className="mt-0.5 block truncate text-[9px] font-bold uppercase tracking-[0.08em]">{clock.city}</span>
             <span className="mt-0.5 block font-mono text-[14px] font-extrabold tracking-[0.08em] tabular-nums">{formatWorldClock(displayNow, clock.timeZone)}</span>
           </span>
