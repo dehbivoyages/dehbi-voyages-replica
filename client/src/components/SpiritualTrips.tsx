@@ -2,51 +2,58 @@ import { CheckCircle2, Play } from 'lucide-react';
 import { useState } from 'react';
 import { openReservationDialog } from './WhatsAppReservation';
 
-interface Trip {
+export interface SpiritualTrip {
   title: string;
   description: string;
   features: string[];
   videoUrl: string;
 }
 
+export const spiritualSectionCopy = {
+  title: 'الرحلات الروحانية والدينية',
+  subtitle: 'تجارب إيمانية مع مرافقة احترافية',
+  reserve: 'احجز الآن',
+  closeVideo: 'إغلاق الفيديو',
+};
+
+export const spiritualTrips: SpiritualTrip[] = [
+  {
+    title: 'عمرة شاملة',
+    description: 'أداء مناسك العمرة إلى مكة المكرمة مع مرافقة مهنية، وإقامة متميزة، وإرشاد شامل لجميع المناسك.',
+    features: ['تسهيل إجراءات التأشيرة', 'إقامة في فنادق خمس نجوم', 'مرشدون دينيون', 'وجبات حلال'],
+    videoUrl: '/manus-storage/spiritual_omra_video_final_3f94fa38.mp4',
+  },
+  {
+    title: 'زيارة المدن العتيقة المقدسة',
+    description: 'اكتشفوا المعالم الروحانية في المغرب: فاس ومكناس ومراكش، بمساجدها التاريخية ومزاراتها العريقة.',
+    features: ['جامع القرويين', 'مزارات عريقة', 'مدن عتيقة أصيلة', 'مرشدون ثقافيون'],
+    videoUrl: '/manus-storage/spiritual_medinas_video_final_4555f460.mp4',
+  },
+  {
+    title: 'خلوة روحانية',
+    description: 'إقامة للتأمل والصلاة في الرياض المغربية التقليدية، مع دروس وإرشادات روحانية.',
+    features: ['تأمل بإرشاد', 'دروس روحانية', 'رياض تقليدية', 'وجبات عضوية'],
+    videoUrl: '/manus-storage/spiritual_retreat_video_final_1c65a1d1.mp4',
+  },
+];
+
 export default function SpiritualTrips() {
   const [selectedVideo, setSelectedVideo] = useState<string | null>(null);
 
-  const trips: Trip[] = [
-    {
-      title: 'Omra Complète',
-      description: 'Pèlerinage spirituel à la Mecque avec accompagnement professionnel, hébergement premium et tous les rituels guidés',
-      features: ['Visa facilité', 'Hébergement 5 étoiles', 'Guides religieux', 'Repas halal'],
-      videoUrl: '/manus-storage/spiritual_omra_video_final_3f94fa38.mp4',
-    },
-    {
-      title: 'Visite Médinas Sacrées',
-      description: 'Découvrez les lieux saints du Maroc : Fès, Meknès, Marrakech avec leurs mosquées historiques et sanctuaires',
-      features: ['Mosquée Karaouine', 'Sanctuaires saints', 'Médinas authentiques', 'Guides culturels'],
-      videoUrl: '/manus-storage/spiritual_medinas_video_final_4555f460.mp4',
-    },
-    {
-      title: 'Retraite Spirituelle',
-      description: 'Séjour de méditation et prière dans les riads traditionnels du Maroc avec enseignements spirituels',
-      features: ['Méditation guidée', 'Enseignements', 'Riads traditionnels', 'Repas bio'],
-      videoUrl: '/manus-storage/spiritual_retreat_video_final_1c65a1d1.mp4',
-    },
-  ];
-
   return (
-    <section id="spirituel" className="section-padding bg-white">
+    <section id="spirituel" lang="ar" dir="rtl" className="section-padding spiritual-arabic-section bg-white">
       <div className="container mx-auto px-4">
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-3">
-            Voyages Spirituels & Religieux
+            {spiritualSectionCopy.title}
           </h2>
           <p className="text-muted-foreground text-lg">
-            Expériences sacrées avec accompagnement professionnel
+            {spiritualSectionCopy.subtitle}
           </p>
         </div>
 
         <div className="grid md:grid-cols-3 gap-6">
-          {trips.map((trip, index) => (
+          {spiritualTrips.map((trip, index) => (
             <div key={index} className="card-bordered overflow-hidden">
               {/* Vidéo */}
               <div
@@ -68,7 +75,7 @@ export default function SpiritualTrips() {
               <h3 className="text-xl font-bold text-foreground mb-3">
                 {trip.title}
               </h3>
-              <p className="text-muted-foreground text-sm mb-6">
+              <p className="text-muted-foreground text-sm mb-6 leading-8">
                 {trip.description}
               </p>
               <ul className="space-y-3 mb-6">
@@ -80,7 +87,7 @@ export default function SpiritualTrips() {
                 ))}
               </ul>
               <button type="button" className="btn-primary w-full" onClick={openReservationDialog}>
-                Réserver
+                {spiritualSectionCopy.reserve}
               </button>
             </div>
           ))}
@@ -99,6 +106,7 @@ export default function SpiritualTrips() {
               <button
                 onClick={() => setSelectedVideo(null)}
                 className="absolute -top-10 right-0 text-white hover:text-gray-300 text-2xl"
+                aria-label={spiritualSectionCopy.closeVideo}
               >
                 ✕
               </button>

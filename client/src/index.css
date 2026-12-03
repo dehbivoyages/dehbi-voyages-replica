@@ -588,3 +588,32 @@ html[data-site-accent='orange'] .btn-outline:hover {
   background-color: #FF8C42 !important;
   color: #FFFFFF !important;
 }
+
+/* Section spirituelle en arabe : Andalus en priorité, avec repli lisible pour les appareils qui ne l’embarquent pas. */
+.spiritual-arabic-section,
+.spiritual-arabic-section * {
+  font-family: 'Andalus', 'Aldhabi', 'Noto Naskh Arabic', 'Amiri', 'Tahoma', serif !important;
+  font-style: italic;
+  font-weight: 700;
+}
+
+.spiritual-arabic-section {
+  direction: rtl;
+  text-align: right;
+}
+
+.spiritual-arabic-section .text-center {
+  text-align: center;
+}
+
+.spiritual-arabic-section h2,
+.spiritual-arabic-section h3,
+.spiritual-arabic-section p,
+.spiritual-arabic-section li,
+.spiritual-arabic-section button {
+  line-height: 1.9;
+}
+
+.spiritual-arabic-section video + div {
+  direction: ltr;
+}
