@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Menu, Moon, Sun, X } from 'lucide-react';
 import { Switch } from '@/components/ui/switch';
 import { useTheme } from '@/contexts/ThemeContext';
-import TravelClock from './TravelClock';
+import TravelClock, { ADDITIONAL_WORLD_CLOCKS } from './TravelClock';
 
 /**
  * Direction artistique : en-tête lumineux, précis et premium, enrichi d’un contrôle
@@ -107,8 +107,9 @@ export default function Header({ onReserveClick }: HeaderProps) {
           </div>
 
           {/* Dedicated clock column: kept separate from navigation and CTA to prevent overlap */}
-          <div className="hidden min-w-[210px] justify-self-center border-t border-[#FFB347]/30 pt-2 md:col-span-4 md:row-start-2 md:flex md:w-full md:justify-center lg:min-w-[224px] dark:border-[#9BDCF8]/30">
-            <TravelClock />
+          <div className="hidden min-w-0 justify-self-center border-t border-[#FFB347]/30 pt-2 md:col-span-4 md:row-start-2 md:grid md:w-full md:grid-cols-2 md:items-center md:justify-center md:gap-3 dark:border-[#9BDCF8]/30">
+            <TravelClock className="w-full" />
+            <TravelClock className="w-full" worldClocks={ADDITIONAL_WORLD_CLOCKS} />
           </div>
 
           {/* Dedicated desktop CTA column */}
@@ -159,7 +160,10 @@ export default function Header({ onReserveClick }: HeaderProps) {
                 className="h-5 w-9 data-[state=checked]:bg-[#6BFF42] data-[state=unchecked]:bg-[#FF8C42]"
               />
             </div>
-            <TravelClock className="w-full justify-center" />
+            <div className="grid gap-3">
+              <TravelClock className="w-full justify-center" />
+              <TravelClock className="w-full justify-center" worldClocks={ADDITIONAL_WORLD_CLOCKS} />
+            </div>
             <button className="btn-primary w-full" onClick={onReserveClick}>
               Réserver
             </button>

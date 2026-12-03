@@ -3,11 +3,18 @@ import { useEffect, useState } from 'react';
 
 const MOROCCO_TIME_ZONE = 'Africa/Casablanca';
 
-const WORLD_CLOCKS = [
+export const WORLD_CLOCKS = [
   { code: 'PAR', city: 'Paris', timeZone: 'Europe/Paris' },
   { code: 'LON', city: 'Londres', timeZone: 'Europe/London' },
   { code: 'NYC', city: 'New York', timeZone: 'America/New_York' },
   { code: 'RUH', city: 'Arabie saoudite', timeZone: 'Asia/Riyadh' },
+] as const;
+
+export const ADDITIONAL_WORLD_CLOCKS = [
+  { code: 'BKK', city: 'Bangkok', timeZone: 'Asia/Bangkok' },
+  { code: 'TYO', city: 'Japon', timeZone: 'Asia/Tokyo' },
+  { code: 'SCL', city: 'Chili', timeZone: 'America/Santiago' },
+  { code: 'BSB', city: 'Brésil', timeZone: 'America/Sao_Paulo' },
 ] as const;
 
 export function getDisplayInstant(date: Date) {
@@ -54,9 +61,10 @@ export function formatHijriDate(date: Date) {
 
 interface TravelClockProps {
   className?: string;
+  worldClocks?: readonly { code: string; city: string; timeZone: string }[];
 }
 
-export default function TravelClock({ className = '' }: TravelClockProps) {
+export default function TravelClock({ className = '', worldClocks = WORLD_CLOCKS }: TravelClockProps) {
   const [now, setNow] = useState(() => new Date());
 
   useEffect(() => {
@@ -73,7 +81,7 @@ export default function TravelClock({ className = '' }: TravelClockProps) {
   return (
     <div
       className={`grid min-h-[72px] gap-3 rounded-2xl border border-[#2F6B4F]/35 bg-[#9BDCF8] px-3.5 py-3 text-[#073B5C] shadow-lg shadow-[#2F6B4F]/20 ring-1 ring-[#FF8C42]/20 dark:border-[#6BFF42]/45 dark:bg-[#185A7A] dark:text-white dark:ring-[#6BFF42]/10 md:scale-[0.7] md:origin-center md:-my-3 md:grid-cols-[minmax(190px,1fr)_minmax(245px,1.25fr)] ${className}`}
-      aria-label="Heure du Maroc et quatre horloges mondiales synchronisées"
+      aria-label={`Heure du Maroc et quatre horloges mondiales synchronisées : ${worldClocks.map((clock) => clock.city).join(', ')}`}
       data-time-zone={MOROCCO_TIME_ZONE}
     >
       <span className="flex min-w-0 items-center gap-3">
@@ -98,7 +106,7 @@ export default function TravelClock({ className = '' }: TravelClockProps) {
       </span>
 
       <div className="grid grid-cols-2 gap-1.5 border-t border-[#2F6B4F]/25 pt-2 md:border-l md:border-t-0 md:pl-3 md:pt-0">
-        {WORLD_CLOCKS.map((clock) => (
+        {worldClocks.map((clock) => (
           <span key={clock.code} className="rounded-md border border-[#073B5C]/20 bg-[#E9F8FF]/70 px-2 py-1.5 text-[#073B5C] shadow-sm dark:border-white/20 dark:bg-[#0E4059]/70 dark:text-white">
             <span className="flex items-center justify-between gap-2 text-[8px] font-black uppercase tracking-[0.12em] text-[#2F6B4F] dark:text-[#BFFFAE]"><span>{clock.code}</span><span className="h-1.5 w-1.5 rounded-full bg-[#FF8C42]" aria-hidden="true" /></span>
             <span className="mt-0.5 block truncate text-[9px] font-bold uppercase tracking-[0.08em]">{clock.city}</span>

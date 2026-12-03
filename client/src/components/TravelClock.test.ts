@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { sceneForTangierHour } from './Hero';
-import { formatClock, formatDate, formatHijriDate, formatWorldClock, getDisplayInstant } from './TravelClock';
+import { ADDITIONAL_WORLD_CLOCKS, formatClock, formatDate, formatHijriDate, formatWorldClock, getDisplayInstant, WORLD_CLOCKS } from './TravelClock';
 
 describe('TravelClock', () => {
   const instant = new Date('2026-09-01T09:23:25.000Z');
@@ -18,6 +18,14 @@ describe('TravelClock', () => {
   it('formats the world clocks with a 24-hour display', () => {
     expect(formatWorldClock(instant, 'Europe/Paris')).toMatch(/^11:23:25$/);
     expect(formatWorldClock(instant, 'America/New_York')).toMatch(/^05:23:25$/);
+  });
+
+  it('provides the additional synchronized clocks for the second header board', () => {
+    expect(WORLD_CLOCKS).toHaveLength(4);
+    expect(ADDITIONAL_WORLD_CLOCKS.map((clock) => clock.city)).toEqual(['Bangkok', 'Japon', 'Chili', 'Brésil']);
+    expect(ADDITIONAL_WORLD_CLOCKS.map((clock) => clock.code)).toEqual(['BKK', 'TYO', 'SCL', 'BSB']);
+    expect(formatWorldClock(instant, 'Asia/Tokyo')).toMatch(/^18:23:25$/);
+    expect(formatWorldClock(instant, 'America/Sao_Paulo')).toMatch(/^06:23:25$/);
   });
 });
 
