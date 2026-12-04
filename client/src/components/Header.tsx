@@ -108,9 +108,17 @@ export default function Header({ onReserveClick }: HeaderProps) {
 
           {/* Dedicated clock column: kept separate from navigation and CTA to prevent overlap */}
           <div className="hidden min-w-0 justify-self-center border-t border-[#FFB347]/30 pt-2 md:col-span-4 md:row-start-2 md:flex md:w-full md:justify-center dark:border-[#9BDCF8]/30">
-            <div className="grid w-full max-w-[980px] grid-cols-2 items-stretch overflow-hidden rounded-2xl border border-[#D9892B] shadow-lg shadow-[#D9892B]/30 ring-1 ring-[#FFF0A8]/80">
-              <TravelClock className="w-full md:my-0 md:rounded-none md:border-0 md:shadow-none md:ring-0" joined />
-              <TravelClock className="w-full md:my-0 md:rounded-none md:border-0 md:shadow-none md:ring-0" worldClocks={ADDITIONAL_WORLD_CLOCKS} palm joined primaryClock={PARIS_CLOCK} />
+            <div className="w-full max-w-[980px] overflow-hidden rounded-2xl border border-[#D9892B] shadow-lg shadow-[#D9892B]/30 ring-1 ring-[#FFF0A8]/80">
+              <div className="flex h-9 items-center justify-center gap-3 border-b border-[#D9892B]/70 bg-[#FFD875] px-4 text-[#6B3908]" aria-label="Habillage supérieur Dehbi Voyages">
+                <span className="hidden h-px w-16 bg-[#D9892B]/60 sm:block" aria-hidden="true" />
+                <img src="/manus-storage/dehbi-voyages-logo_d65e39fd.png" alt="Dehbi Voyages" className="h-7 w-auto object-contain" />
+                <span className="text-[9px] font-black uppercase tracking-[0.2em]">Horloges internationales</span>
+                <span className="hidden h-px w-16 bg-[#D9892B]/60 sm:block" aria-hidden="true" />
+              </div>
+              <div className="grid grid-cols-2 items-stretch">
+                <TravelClock className="w-full md:my-0 md:rounded-none md:border-0 md:shadow-none md:ring-0" joined />
+                <TravelClock className="w-full md:my-0 md:rounded-none md:border-0 md:shadow-none md:ring-0" worldClocks={ADDITIONAL_WORLD_CLOCKS} palm joined primaryClock={PARIS_CLOCK} />
+              </div>
             </div>
           </div>
 

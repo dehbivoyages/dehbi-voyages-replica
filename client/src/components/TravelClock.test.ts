@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { sceneForTangierHour } from './Hero';
 import { ADDITIONAL_WORLD_CLOCKS, formatClock, formatClockForTimeZone, formatDate, formatHijriDate, formatWorldClock, getDisplayInstant, PARIS_CLOCK, WORLD_CLOCKS } from './TravelClock';
 import travelClockSource from './TravelClock.tsx?raw';
+import headerSource from './Header.tsx?raw';
 
 describe('TravelClock', () => {
   const instant = new Date('2026-09-01T09:23:25.000Z');
@@ -40,6 +41,12 @@ describe('TravelClock', () => {
     expect(PARIS_CLOCK).toMatchObject({ label: 'Paris · France', timeZone: 'Europe/Paris' });
     expect(formatClockForTimeZone(instant, PARIS_CLOCK.timeZone)).toMatch(/^11:23:25$/);
     expect(travelClockSource).toContain('primaryClock?:');
+  });
+
+  it('adds a Dehbi Voyages logo canopy above the joined clock board', () => {
+    expect(headerSource).toContain('Habillage supérieur Dehbi Voyages');
+    expect(headerSource).toContain('/manus-storage/dehbi-voyages-logo_d65e39fd.png');
+    expect(headerSource).toContain('Horloges internationales');
   });
 });
 
