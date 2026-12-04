@@ -2,8 +2,8 @@ import { MessageCircle } from "lucide-react";
 import { useState } from "react";
 
 /**
- * Direction artistique : accès WhatsApp Business orange tropical, lisible et
- * distinct du bouton Assistant, avec un monogramme « B » immédiatement repérable.
+ * Direction artistique : accès WhatsApp Business vert, lisible et distinct du
+ * bouton Assistant, avec un monogramme « B » immédiatement repérable.
  */
 
 interface WhatsAppButtonProps {
@@ -39,7 +39,7 @@ export default function WhatsAppButton({
         onClick={handleWhatsAppClick}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
-        className="flex h-14 w-14 items-center justify-center rounded-[1.15rem] border-2 border-[#FFE2C8] bg-[#FF8C42] text-[#07111F] shadow-lg shadow-[#FF8C42]/35 transition-all duration-300 hover:scale-110 hover:bg-[#F6762C] active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#FF8C42] focus:ring-offset-2 focus:ring-offset-background"
+        className="flex h-14 w-14 items-center justify-center rounded-[1.15rem] border-2 border-[#B7F7CD] bg-[#25D366] text-white shadow-lg shadow-[#25D366]/35 transition-all duration-300 hover:scale-110 hover:bg-[#1EBE5D] active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#25D366] focus:ring-offset-2 focus:ring-offset-background"
         aria-label="Contacter Dehbi Voyages via WhatsApp Business"
         title="WhatsApp Business Dehbi Voyages"
       >

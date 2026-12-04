@@ -532,6 +532,24 @@ html[data-tanger-atmosphere='rain'] .tanger-announcements article {
     @apply bg-primary text-primary-foreground px-6 py-2 rounded-lg font-semibold transition-all hover:opacity-90 active:scale-95;
   }
 
+  /* CTA central : orange citronné, indépendant de l’accent quotidien du site. */
+  .btn-reserve-direct {
+    @apply inline-flex items-center justify-center rounded-lg px-6 py-2 font-semibold transition-all active:scale-95;
+    background-color: #f6c453;
+    color: #07111f;
+    box-shadow: 0 8px 22px rgba(246, 196, 83, 0.28);
+  }
+
+  .btn-reserve-direct:hover {
+    background-color: #e8b43b;
+    box-shadow: 0 10px 26px rgba(246, 196, 83, 0.4);
+  }
+
+  .btn-reserve-direct:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 3px;
+  }
+
   .btn-secondary {
     @apply bg-secondary text-white px-6 py-2 rounded-lg font-semibold transition-all hover:opacity-90 active:scale-95;
   }

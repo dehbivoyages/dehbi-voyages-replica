@@ -274,7 +274,14 @@ const Hero = forwardRef((props, ref: any) => {
             Voyages religieux, circuits marocains et destinations internationales. Depuis 2015, nous réalisons vos rêves de voyage.
           </p>
           <div className="flex flex-col gap-4 sm:flex-row">
-            <button onClick={handleReserveClick} className="btn-primary text-white">Réserver Maintenant</button>
+            <button
+              onClick={handleReserveClick}
+              className="btn-reserve-direct"
+              title="Réponse directe de Dehbi Voyages"
+              aria-label="Réserver maintenant — réponse directe de Dehbi Voyages"
+            >
+              Réserver Maintenant
+            </button>
             <button
               type="button"
               onClick={() => setIsMoreInfoOpen(true)}
