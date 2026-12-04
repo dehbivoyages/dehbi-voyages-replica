@@ -99,7 +99,7 @@ export default function TravelClock({ className = '', worldClocks = WORLD_CLOCKS
 
   return (
     <div
-      className={`grid min-h-[72px] gap-3 rounded-2xl border border-[#2F6B4F]/35 bg-[#9BDCF8] px-3.5 py-3 text-[#073B5C] shadow-lg shadow-[#2F6B4F]/20 ring-1 ring-[#FF8C42]/20 md:scale-[0.7] md:origin-center md:-my-3 md:grid-cols-[minmax(190px,1fr)_minmax(245px,1.25fr)] ${className}`}
+      className={`font-rounded-interface grid min-h-[72px] gap-3 rounded-2xl border border-[#2F6B4F]/35 bg-[#9BDCF8] px-3.5 py-3 text-[#073B5C] shadow-lg shadow-[#2F6B4F]/20 ring-1 ring-[#FF8C42]/20 md:scale-[0.7] md:origin-center md:-my-3 md:grid-cols-[minmax(190px,1fr)_minmax(245px,1.25fr)] ${className}`}
       style={joined ? { scale: 1 } : undefined}
       aria-label={`Horloge ${primaryClock.label} et quatre horloges mondiales synchronisées : ${worldClocks.map((clock) => clock.city).join(', ')}`}
       data-time-zone={primaryClock.timeZone}
@@ -117,10 +117,10 @@ export default function TravelClock({ className = '', worldClocks = WORLD_CLOCKS
         </span>
           <span className={joined ? 'w-full min-w-0' : 'min-w-0 flex-1'}>
           <span className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[#2F6B4F]"><Clock3 size={12} aria-hidden="true" /> {primaryClock.label}</span>
-          <span className="mt-1 block font-mono text-[20px] font-extrabold leading-none tracking-[0.08em] text-[#073B5C] tabular-nums">{formatClockForTimeZone(displayNow, primaryClock.timeZone)}</span>
+          <span className="font-data-courier mt-1 block text-[20px] font-extrabold leading-none tracking-[0.08em] text-[#073B5C] tabular-nums">{formatClockForTimeZone(displayNow, primaryClock.timeZone)}</span>
           <span className="mt-2 grid gap-1 text-[11px] font-semibold leading-tight">
-            <span className="rounded-md border border-[#2F6B4F]/25 bg-white/35 px-2 py-1 text-[#073B5C]">{formatDateForTimeZone(displayNow, primaryClock.timeZone)}</span>
-            <span className="rounded-md border border-[#2F6B4F]/25 bg-white/35 px-2 py-1 text-[#14532D]">{formatHijriDateForTimeZone(displayNow, primaryClock.timeZone)}</span>
+            <span className="font-data-courier rounded-md border border-[#2F6B4F]/25 bg-white/35 px-2 py-1 text-[#073B5C]">{formatDateForTimeZone(displayNow, primaryClock.timeZone)}</span>
+            <span className="font-data-courier rounded-md border border-[#2F6B4F]/25 bg-white/35 px-2 py-1 text-[#14532D]">{formatHijriDateForTimeZone(displayNow, primaryClock.timeZone)}</span>
           </span>
         </span>
       </span>
@@ -130,7 +130,7 @@ export default function TravelClock({ className = '', worldClocks = WORLD_CLOCKS
           <span key={clock.code} className="rounded-md border border-[#073B5C]/20 bg-[#E9F8FF]/70 px-2 py-1.5 text-[#073B5C] shadow-sm">
             <span className="flex items-center justify-between gap-2 text-[8px] font-black uppercase tracking-[0.12em] text-[#2F6B4F]"><span>{clock.code}</span><span className="h-1.5 w-1.5 rounded-full bg-[#FF8C42]" aria-hidden="true" /></span>
             <span className="mt-0.5 block truncate text-[9px] font-bold uppercase tracking-[0.08em]">{clock.city}</span>
-            <span className="mt-0.5 block font-mono text-[14px] font-extrabold tracking-[0.08em] tabular-nums">{formatWorldClock(displayNow, clock.timeZone)}</span>
+            <span className="font-data-courier mt-0.5 block text-[14px] font-extrabold tracking-[0.08em] tabular-nums">{formatWorldClock(displayNow, clock.timeZone)}</span>
           </span>
         ))}
       </div>

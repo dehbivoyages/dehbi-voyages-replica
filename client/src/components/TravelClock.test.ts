@@ -37,6 +37,11 @@ describe('TravelClock', () => {
     expect(travelClockSource).not.toContain('bg-[#F6C453]');
   });
 
+  it('uses rounded typography for the board and Courier New for time data', () => {
+    expect(travelClockSource).toContain('font-rounded-interface');
+    expect(travelClockSource).toContain('font-data-courier');
+  });
+
   it('supports Cairo as the second analog clock timezone without duplicating Paris', () => {
     expect(PARIS_CLOCK).toMatchObject({ label: 'Paris · France', timeZone: 'Europe/Paris' });
     expect(formatClockForTimeZone(instant, PARIS_CLOCK.timeZone)).toMatch(/^11:23:25$/);

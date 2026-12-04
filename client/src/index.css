@@ -163,6 +163,15 @@ html.dark[data-site-accent='orange'] {
   }
 }
 
+/* Hiérarchie typographique des tableaux : interface arrondie, données monospaces. */
+.font-rounded-interface {
+  font-family: "Arial Rounded MT Bold", "Arial Rounded MT", Arial, sans-serif;
+}
+
+.font-data-courier {
+  font-family: "Courier New", Courier, monospace;
+}
+
 @keyframes featuredGlow {
   0%, 100% { box-shadow: 0 0 24px rgba(255, 179, 71, 0.28); }
   50% { box-shadow: 0 0 38px rgba(255, 210, 122, 0.58); }

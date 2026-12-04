@@ -175,7 +175,7 @@ const WhatsAppReservation = forwardRef<ReservationModalHandle>((_props, ref) => 
           onClick={resetForm}
         >
           <div
-            className="w-full max-w-xl overflow-hidden rounded-2xl border border-[#E8B43B]/80 bg-[#F6C453] shadow-[0_26px_80px_rgba(0,0,0,0.46)]"
+            className="font-rounded-interface w-full max-w-xl overflow-hidden rounded-2xl border border-[#E8B43B]/80 bg-[#F6C453] shadow-[0_26px_80px_rgba(0,0,0,0.46)]"
             onClick={(event) => event.stopPropagation()}
           >
             <div className="flex items-center justify-between bg-[#25D366] px-5 py-4 text-white">
@@ -184,7 +184,7 @@ const WhatsAppReservation = forwardRef<ReservationModalHandle>((_props, ref) => 
                   <PlaneTakeoff size={19} />
                 </span>
                 <div>
-                  <h2 id="quick-reservation-title" className="font-['Playfair_Display'] text-xl font-bold">Réserver Maintenant</h2>
+                  <h2 id="quick-reservation-title" className="font-rounded-interface text-xl font-bold">Réserver Maintenant</h2>
                   <p className="text-xs font-medium text-white/85">Une réponse directe de Dehbi Voyages</p>
                 </div>
               </div>
