@@ -3,7 +3,7 @@ import { CheckCircle2, Mail, MessageCircle, PlaneTakeoff, X } from 'lucide-react
 
 /**
  * Direction artistique : une fenêtre de réservation immédiatement lisible, avec en-tête
- * Orange tropical et corps Vert lime stable dans les thèmes clair et sombre.
+ * Vert WhatsApp et corps orange citronné stable dans les thèmes clair et sombre.
  * Les parcours « Au Maroc » et « International » restent distincts jusqu’au choix de destination.
  */
 
@@ -175,10 +175,10 @@ const WhatsAppReservation = forwardRef<ReservationModalHandle>((_props, ref) => 
           onClick={resetForm}
         >
           <div
-            className="w-full max-w-xl overflow-hidden rounded-2xl border border-[#FFB27D]/70 bg-[#C8FF42] shadow-[0_26px_80px_rgba(0,0,0,0.46)]"
+            className="w-full max-w-xl overflow-hidden rounded-2xl border border-[#E8B43B]/80 bg-[#F6C453] shadow-[0_26px_80px_rgba(0,0,0,0.46)]"
             onClick={(event) => event.stopPropagation()}
           >
-            <div className="flex items-center justify-between bg-[#FF8C42] px-5 py-4 text-white">
+            <div className="flex items-center justify-between bg-[#25D366] px-5 py-4 text-white">
               <div className="flex items-center gap-3">
                 <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/15" aria-hidden="true">
                   <PlaneTakeoff size={19} />
@@ -218,7 +218,7 @@ const WhatsAppReservation = forwardRef<ReservationModalHandle>((_props, ref) => 
                           setSelectedDestination('');
                           setFormError('');
                         }}
-                        className="h-4 w-4 accent-[#FF8C42]"
+                        className="h-4 w-4 accent-[#F6C453]"
                       />
                       {service.label}
                     </label>
@@ -231,7 +231,7 @@ const WhatsAppReservation = forwardRef<ReservationModalHandle>((_props, ref) => 
                   <fieldset>
                     <legend className="text-sm font-extrabold uppercase tracking-[0.12em] text-[#1C5A2A]">Zone de voyage</legend>
                     <div className="mt-2 grid grid-cols-2 gap-2">
-                      <label className={`flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-3 text-sm font-bold transition ${selectedTravelZone === 'morocco' ? 'border-[#FF8C42] bg-[#FF8C42] text-[#07111F] shadow-md' : 'border-[#4E9B40]/50 bg-white/35 text-[#07111F] hover:bg-white/65'}`}>
+                      <label className={`flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-3 text-sm font-bold transition ${selectedTravelZone === 'morocco' ? 'border-[#F6C453] bg-[#F6C453] text-[#07111F] shadow-md' : 'border-[#4E9B40]/50 bg-white/35 text-[#07111F] hover:bg-white/65'}`}>
                         <input
                           type="radio"
                           name="travel-zone"
@@ -242,7 +242,7 @@ const WhatsAppReservation = forwardRef<ReservationModalHandle>((_props, ref) => 
                             setSelectedDestination('');
                             setFormError('');
                           }}
-                          className="h-4 w-4 accent-[#FF8C42]"
+                          className="h-4 w-4 accent-[#F6C453]"
                         />
                         Au Maroc
                       </label>
@@ -270,7 +270,7 @@ const WhatsAppReservation = forwardRef<ReservationModalHandle>((_props, ref) => 
                       value={selectedDestination}
                       disabled={!selectedTravelZone}
                       onChange={(event) => setSelectedDestination(event.target.value)}
-                      className="mt-2 w-full rounded-xl border border-[#07111F]/25 bg-[#10213F] px-4 py-3 text-sm font-semibold text-white outline-none transition focus:border-white focus:ring-2 focus:ring-[#FF8C42] disabled:cursor-not-allowed disabled:opacity-55"
+                      className="mt-2 w-full rounded-xl border border-[#07111F]/25 bg-[#10213F] px-4 py-3 text-sm font-semibold text-white outline-none transition focus:border-white focus:ring-2 focus:ring-[#F6C453] disabled:cursor-not-allowed disabled:opacity-55"
                     >
                       <option value="">{selectedTravelZone ? '— Sélectionner une destination —' : '— Choisir d’abord une zone de voyage —'}</option>
                       {destinationsForSelectedZone.map((destination) => <option key={destination} value={destination}>{destination}</option>)}
@@ -282,16 +282,16 @@ const WhatsAppReservation = forwardRef<ReservationModalHandle>((_props, ref) => 
               {isOmrahOrHajj && (
                 <div className="mt-5 grid gap-4 sm:grid-cols-2">
                   <label className="text-sm font-bold text-[#1C5A2A]">Date d’aller
-                    <input type="date" value={departureDate} onChange={(event) => setDepartureDate(event.target.value)} className="mt-1.5 w-full rounded-xl border border-[#07111F]/25 bg-white/75 px-3 py-2.5 text-[#07111F] outline-none focus:border-[#07111F] focus:ring-2 focus:ring-[#FF8C42]" />
+                    <input type="date" value={departureDate} onChange={(event) => setDepartureDate(event.target.value)} className="mt-1.5 w-full rounded-xl border border-[#07111F]/25 bg-white/75 px-3 py-2.5 text-[#07111F] outline-none focus:border-[#07111F] focus:ring-2 focus:ring-[#F6C453]" />
                   </label>
                   <label className="text-sm font-bold text-[#1C5A2A]">Date de retour
-                    <input type="date" value={returnDate} onChange={(event) => setReturnDate(event.target.value)} className="mt-1.5 w-full rounded-xl border border-[#07111F]/25 bg-white/75 px-3 py-2.5 text-[#07111F] outline-none focus:border-[#07111F] focus:ring-2 focus:ring-[#FF8C42]" />
+                    <input type="date" value={returnDate} onChange={(event) => setReturnDate(event.target.value)} className="mt-1.5 w-full rounded-xl border border-[#07111F]/25 bg-white/75 px-3 py-2.5 text-[#07111F] outline-none focus:border-[#07111F] focus:ring-2 focus:ring-[#F6C453]" />
                   </label>
                   <label className="text-sm font-bold text-[#1C5A2A]">Voyageurs
-                    <input type="number" min="1" value={numberOfPax} onChange={(event) => setNumberOfPax(event.target.value)} className="mt-1.5 w-full rounded-xl border border-[#07111F]/25 bg-white/75 px-3 py-2.5 text-[#07111F] outline-none focus:border-[#07111F] focus:ring-2 focus:ring-[#FF8C42]" />
+                    <input type="number" min="1" value={numberOfPax} onChange={(event) => setNumberOfPax(event.target.value)} className="mt-1.5 w-full rounded-xl border border-[#07111F]/25 bg-white/75 px-3 py-2.5 text-[#07111F] outline-none focus:border-[#07111F] focus:ring-2 focus:ring-[#F6C453]" />
                   </label>
                   <label className="text-sm font-bold text-[#1C5A2A]">Catégorie d’hôtel
-                    <select value={hotelCategory} onChange={(event) => setHotelCategory(event.target.value)} className="mt-1.5 w-full rounded-xl border border-[#07111F]/25 bg-white/75 px-3 py-2.5 text-[#07111F] outline-none focus:border-[#07111F] focus:ring-2 focus:ring-[#FF8C42]">
+                    <select value={hotelCategory} onChange={(event) => setHotelCategory(event.target.value)} className="mt-1.5 w-full rounded-xl border border-[#07111F]/25 bg-white/75 px-3 py-2.5 text-[#07111F] outline-none focus:border-[#07111F] focus:ring-2 focus:ring-[#F6C453]">
                       <option value="">Sélectionner une catégorie</option>
                       {hotelCategories.map((category) => <option key={category} value={category}>{category}</option>)}
                     </select>
@@ -308,8 +308,8 @@ const WhatsAppReservation = forwardRef<ReservationModalHandle>((_props, ref) => 
 
               <div className="mt-5 grid gap-2 sm:grid-cols-3">
                 <button type="button" onClick={resetForm} className="rounded-xl border border-[#07111F]/25 bg-white/55 px-3 py-3 text-sm font-bold text-[#07111F] transition hover:bg-white focus:outline-none focus:ring-2 focus:ring-[#07111F]">Annuler</button>
-                <button type="button" onClick={handleWhatsAppReservation} className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#17B85B] px-3 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#119747] focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-[#C8FF42]"><MessageCircle size={16} aria-hidden="true" />WhatsApp</button>
-                <button type="button" onClick={handleEmailReservation} className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#246BDF] px-3 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#1958B8] focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-[#C8FF42]"><Mail size={16} aria-hidden="true" />Gmail</button>
+                <button type="button" onClick={handleWhatsAppReservation} className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#17B85B] px-3 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#119747] focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-[#F6C453]"><MessageCircle size={16} aria-hidden="true" />WhatsApp</button>
+                <button type="button" onClick={handleEmailReservation} className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#246BDF] px-3 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#1958B8] focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-[#F6C453]"><Mail size={16} aria-hidden="true" />Gmail</button>
               </div>
             </div>
           </div>
