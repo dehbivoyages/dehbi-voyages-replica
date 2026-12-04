@@ -29,10 +29,11 @@ describe('TravelClock', () => {
     expect(formatWorldClock(instant, 'America/Sao_Paulo')).toMatch(/^06:23:25$/);
   });
 
-  it('supports the Palm Green theme for the joined clock board', () => {
+  it('supports one unified orange-citron theme for the joined clock board', () => {
     expect(travelClockSource).toContain('palm?: boolean');
     expect(travelClockSource).toContain('joined?: boolean');
-    expect(travelClockSource).toContain("bg-[#2F6B4F] text-white");
+    expect(travelClockSource).toContain('bg-[#F6C453]');
+    expect(travelClockSource).not.toContain('bg-[#2F6B4F] text-white');
   });
 
   it('supports Paris as the second analog clock timezone', () => {
