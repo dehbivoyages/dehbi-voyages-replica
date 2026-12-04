@@ -103,7 +103,7 @@ export default function TravelClock({ className = '', worldClocks = WORLD_CLOCKS
       aria-label={`Horloge ${primaryClock.label} et quatre horloges mondiales synchronisées : ${worldClocks.map((clock) => clock.city).join(', ')}`}
       data-time-zone={MOROCCO_TIME_ZONE}
     >
-      <span className="flex min-w-0 items-center gap-3">
+      <span className={`min-w-0 items-center gap-3 ${joined ? 'flex flex-col justify-center text-center' : 'flex'}`}>
         <span className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-[#D99A2B] bg-[#F8F4EA] shadow-[0_0_0_3px_rgba(255,140,66,0.18)]" aria-label="Horloge analogique du Maroc" role="img">
           {Array.from({ length: 12 }, (_, index) => {
             const angle = index * 30;
@@ -114,7 +114,7 @@ export default function TravelClock({ className = '', worldClocks = WORLD_CLOCKS
           <span className="absolute left-1/2 top-1/2 h-[20px] w-px origin-bottom bg-[#2F6B4F]" style={{ transform: `translate(-50%, -100%) rotate(${secondAngle}deg)` }} aria-hidden="true" />
           <span className="absolute left-1/2 top-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#D99A2B]" aria-hidden="true" />
         </span>
-          <span className="min-w-0 flex-1">
+          <span className={joined ? 'w-full min-w-0' : 'min-w-0 flex-1'}>
           <span className={`flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.14em] ${palm ? 'text-[#BFFFAE]' : 'text-[#2F6B4F] dark:text-[#BFFFAE]'}`}><Clock3 size={12} aria-hidden="true" /> {primaryClock.label}</span>
           <span className={`mt-1 block font-mono text-[20px] font-extrabold leading-none tracking-[0.08em] tabular-nums ${palm ? 'text-white' : 'text-[#073B5C] dark:text-[#FFF1C7]'}`}>{formatClockForTimeZone(displayNow, primaryClock.timeZone)}</span>
           <span className="mt-2 grid gap-1 text-[11px] font-semibold leading-tight">
