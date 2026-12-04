@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { sceneForTangierHour } from './Hero';
-import { ADDITIONAL_WORLD_CLOCKS, formatClock, formatClockForTimeZone, formatDate, formatHijriDate, formatWorldClock, getDisplayInstant, PARIS_CLOCK, WORLD_CLOCKS } from './TravelClock';
+import { ADDITIONAL_WORLD_CLOCKS, EGYPT_CLOCK, formatClock, formatClockForTimeZone, formatDate, formatHijriDate, formatWorldClock, getDisplayInstant, PARIS_CLOCK, WORLD_CLOCKS } from './TravelClock';
 import travelClockSource from './TravelClock.tsx?raw';
 import headerSource from './Header.tsx?raw';
 
@@ -30,17 +30,21 @@ describe('TravelClock', () => {
     expect(formatWorldClock(instant, 'America/Sao_Paulo')).toMatch(/^06:23:25$/);
   });
 
-  it('supports one unified orange-citron theme for the joined clock board', () => {
+  it('supports one unified sky-blue theme for the joined clock board', () => {
     expect(travelClockSource).toContain('palm?: boolean');
     expect(travelClockSource).toContain('joined?: boolean');
-    expect(travelClockSource).toContain('bg-[#F6C453]');
-    expect(travelClockSource).not.toContain('bg-[#2F6B4F] text-white');
+    expect(travelClockSource).toContain('bg-[#9BDCF8]');
+    expect(travelClockSource).not.toContain('bg-[#F6C453]');
   });
 
-  it('supports Paris as the second analog clock timezone', () => {
+  it('supports Cairo as the second analog clock timezone without duplicating Paris', () => {
     expect(PARIS_CLOCK).toMatchObject({ label: 'Paris · France', timeZone: 'Europe/Paris' });
     expect(formatClockForTimeZone(instant, PARIS_CLOCK.timeZone)).toMatch(/^11:23:25$/);
+    expect(EGYPT_CLOCK).toMatchObject({ label: 'Le Caire · Égypte', timeZone: 'Africa/Cairo' });
+    expect(formatClockForTimeZone(instant, EGYPT_CLOCK.timeZone)).toMatch(/^12:23:25$/);
     expect(travelClockSource).toContain('primaryClock?:');
+    expect(headerSource).toContain('primaryClock={EGYPT_CLOCK}');
+    expect(headerSource).not.toContain('primaryClock={PARIS_CLOCK}');
   });
 
   it('adds a dark-blue DEHBI VOYAGES logo canopy above the joined clock board', () => {
