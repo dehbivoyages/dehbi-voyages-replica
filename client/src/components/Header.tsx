@@ -112,7 +112,7 @@ export default function Header({ onReserveClick }: HeaderProps) {
               <div className="flex h-9 items-center justify-center gap-3 border-b border-[#D9892B]/70 bg-[#FFD875] px-4 text-[#6B3908]" aria-label="Habillage supérieur Dehbi Voyages">
                 <span className="hidden h-px w-16 bg-[#D9892B]/60 sm:block" aria-hidden="true" />
                 <img src="/manus-storage/dehbi-voyages-logo_d65e39fd.png" alt="Dehbi Voyages" className="h-7 w-auto object-contain" />
-                <span className="text-[9px] font-black uppercase tracking-[0.2em]">Horloges internationales</span>
+                <span className="text-[10px] font-black uppercase tracking-[0.2em] text-[#073B5C]">DEHBI VOYAGES</span>
                 <span className="hidden h-px w-16 bg-[#D9892B]/60 sm:block" aria-hidden="true" />
               </div>
               <div className="grid grid-cols-2 items-stretch">

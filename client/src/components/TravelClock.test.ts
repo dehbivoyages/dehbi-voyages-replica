@@ -43,10 +43,12 @@ describe('TravelClock', () => {
     expect(travelClockSource).toContain('primaryClock?:');
   });
 
-  it('adds a Dehbi Voyages logo canopy above the joined clock board', () => {
+  it('adds a dark-blue DEHBI VOYAGES logo canopy above the joined clock board', () => {
     expect(headerSource).toContain('Habillage supérieur Dehbi Voyages');
     expect(headerSource).toContain('/manus-storage/dehbi-voyages-logo_d65e39fd.png');
-    expect(headerSource).toContain('Horloges internationales');
+    expect(headerSource).toContain('DEHBI VOYAGES');
+    expect(headerSource).toContain('text-[#073B5C]');
+    expect(headerSource).not.toContain('Horloges internationales');
   });
 });
 
