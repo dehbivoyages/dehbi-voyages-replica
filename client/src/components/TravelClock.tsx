@@ -104,7 +104,7 @@ export default function TravelClock({ className = '', worldClocks = WORLD_CLOCKS
       data-time-zone={MOROCCO_TIME_ZONE}
     >
       <span className={`min-w-0 items-center gap-3 ${joined ? 'flex flex-col justify-center text-center' : 'flex'}`}>
-        <span className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-[#D99A2B] bg-[#F8F4EA] shadow-[0_0_0_3px_rgba(255,140,66,0.18)]" aria-label="Horloge analogique du Maroc" role="img">
+        <span className={`relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-[#D99A2B] bg-[#F8F4EA] shadow-[0_0_0_3px_rgba(255,140,66,0.18)] ${joined ? (palm ? 'self-start' : 'self-end') : ''}`} aria-label="Horloge analogique du Maroc" role="img">
           {Array.from({ length: 12 }, (_, index) => {
             const angle = index * 30;
             return <span key={angle} className="absolute left-1/2 top-1/2 h-1 w-1 rounded-full bg-[#073B5C]" style={{ transform: `translate(-50%, -50%) rotate(${angle}deg) translateY(-18px)` }} aria-hidden="true" />;
