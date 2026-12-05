@@ -20,7 +20,6 @@ export default function ChatBot() {
   ]);
   const [inputValue, setInputValue] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const responseTimeoutRef = useRef<number | null>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   const scrollToBottom = () => {
@@ -31,36 +30,7 @@ export default function ChatBot() {
     scrollToBottom();
   }, [messages]);
 
-  useEffect(() => () => {
-    if (responseTimeoutRef.current) window.clearTimeout(responseTimeoutRef.current);
-  }, []);
-
-  const faqResponses: { [key: string]: string } = {
-    'prix': 'Nos prix varient selon la destination et la saison. Les voyages commencent à partir de 7.690 MAD. Pour des tarifs précis, consultez la section "Voyages Organisés" ou contactez-nous directement.',
-    'réservation': 'Vous pouvez réserver en cliquant sur le bouton "Réserver" en bas à gauche, ou en remplissant le formulaire de réservation dans la section "Voyages Organisés".',
-    'documents': 'Pour les voyages internationaux, vous aurez besoin d\'un passeport valide. Pour les voyages religieux (Omra/Hajj), des documents supplémentaires peuvent être requis.',
-    'annulation': 'Les conditions d\'annulation varient selon le type de voyage. Veuillez consulter les conditions générales ou contacter notre équipe pour plus de détails.',
-    'groupe': 'Nous proposons des tarifs spéciaux pour les groupes. Contactez-nous pour discuter de votre projet de voyage en groupe.',
-    'assurance': 'L\'assurance voyage est incluse dans tous nos packages. Elle couvre les annulations, les urgences médicales et les bagages.',
-    'contact': 'Vous pouvez nous contacter via WhatsApp au +212 6 63 38 10 04, par email à Dehbivoyages23@gmail.com, ou en utilisant le bouton "Réserver".',
-    'destinations': 'Nous proposons des voyages vers : Punta Cana, Turquie, Arabie Saoudite, et bien d\'autres destinations. Consultez notre section "Voyages Organisés" pour la liste complète.',
-    'durée': 'Nos voyages durent généralement entre 8 et 15 jours. Consultez les détails de chaque voyage pour connaître la durée exacte.',
-    'hébergement': 'Nous proposons des hébergements 3, 4 et 5 étoiles selon votre budget. Tous les hôtels sont sélectionnés pour leur qualité et leur confort.',
-  };
-
-  const getBotResponse = (userMessage: string): string => {
-    const lowerMessage = userMessage.toLowerCase();
-
-    // Vérifier les mots-clés
-    for (const [keyword, response] of Object.entries(faqResponses)) {
-      if (lowerMessage.includes(keyword)) {
-        return response;
-      }
-    }
-
-    // Réponse par défaut
-    return 'Merci pour votre question ! Pour une réponse plus détaillée, veuillez nous contacter via WhatsApp (+212 6 63 38 10 04) ou email (Dehbivoyages23@gmail.com). Notre équipe sera ravie de vous aider ! 😊';
-  };
+  const fallbackResponse = 'Je peux vous renseigner sur nos services, destinations, réservations et voyages organisés. Pour un prix ou une disponibilité exacte, contactez Dehbi Voyages sur WhatsApp au +212 6 63 38 10 04 ou par email à Dehbivoyages23@gmail.com.';
 
   const handleSendMessage = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -78,18 +48,33 @@ export default function ChatBot() {
     setInputValue('');
     setIsLoading(true);
 
-    // Simuler un délai de réponse
-    responseTimeoutRef.current = window.setTimeout(() => {
+    try {
+      const history = [...messages, userMessage]
+        .slice(-10)
+        .map((message) => ({ role: message.sender === 'user' ? 'user' as const : 'assistant' as const, content: message.text }));
+      const response = await fetch('/api/assistant/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ messages: history }),
+      });
+      const payload = await response.json() as { reply?: string };
       const botResponse: Message = {
         id: (Date.now() + 1).toString(),
-        text: getBotResponse(inputValue),
+        text: response.ok && payload.reply ? payload.reply : fallbackResponse,
         sender: 'bot',
         timestamp: new Date(),
       };
       setMessages((prev) => [...prev, botResponse]);
+    } catch {
+      setMessages((prev) => [...prev, {
+        id: (Date.now() + 1).toString(),
+        text: fallbackResponse,
+        sender: 'bot',
+        timestamp: new Date(),
+      }]);
+    } finally {
       setIsLoading(false);
-      responseTimeoutRef.current = null;
-    }, 800);
+    }
   };
 
   return (
@@ -119,7 +104,7 @@ export default function ChatBot() {
               <MessageCircle size={20} />
               <div>
                 <h3 className="font-semibold">Dehbi Assistant</h3>
-                <p className="text-xs text-[#E6FFD8]">En ligne 24/7</p>
+                <p className="text-xs text-[#E6FFD8]">En ligne 24/7 · Agent IA</p>
               </div>
             </div>
             <button

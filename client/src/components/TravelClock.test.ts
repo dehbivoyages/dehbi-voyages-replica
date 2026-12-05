@@ -3,6 +3,7 @@ import { sceneForTangierHour } from './Hero';
 import { ADDITIONAL_WORLD_CLOCKS, EGYPT_CLOCK, formatClock, formatClockForTimeZone, formatDate, formatHijriDate, formatWorldClock, getDisplayInstant, PARIS_CLOCK, WORLD_CLOCKS } from './TravelClock';
 import travelClockSource from './TravelClock.tsx?raw';
 import headerSource from './Header.tsx?raw';
+import chatBotSource from './ChatBot.tsx?raw';
 
 describe('TravelClock', () => {
   const instant = new Date('2026-09-01T09:23:25.000Z');
@@ -75,5 +76,13 @@ describe('Tangier hero rotation', () => {
     [23, 'rmilat'],
   ] as const)('selects %s for Tangier hour %s', (hour, expectedScene) => {
     expect(sceneForTangierHour(hour)).toBe(expectedScene);
+  });
+});
+
+describe('Dehbi Assistant', () => {
+  it('uses the secure server AI endpoint instead of keyword-only replies', () => {
+    expect(chatBotSource).toContain("fetch('/api/assistant/chat'");
+    expect(chatBotSource).toContain('Agent IA');
+    expect(chatBotSource).not.toContain('Simuler un délai de réponse');
   });
 });
