@@ -620,12 +620,12 @@ export default function OrganizedTrips() {
             <button type="button" onClick={() => { setSearchQuery(''); setSelectedFilter('Tous'); }} className="mt-5 rounded-xl bg-[#FF8C42] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#eb7330] focus:outline-none focus:ring-2 focus:ring-[#6BFF42] focus:ring-offset-2 focus:ring-offset-slate-950">Réinitialiser la recherche</button>
           </div>
         ) : (
-          <div className="mx-auto grid max-w-7xl gap-6 md:grid-cols-2 xl:grid-cols-3">
+          <div className="mx-auto grid max-w-[1500px] gap-4 sm:grid-cols-2 md:grid-cols-4 2xl:grid-cols-5">
           {filteredTrips.map((trip) => (
-            <article key={trip.id} className={`relative overflow-hidden rounded-2xl bg-white shadow-xl shadow-black/20 transition hover:-translate-y-1 hover:shadow-2xl ${trip.featured ? 'ring-2 ring-[#FFB347] shadow-[0_0_34px_rgba(255,179,71,0.42)] motion-safe:animate-[featuredGlow_3s_ease-in-out_infinite]' : ''}`}>
+            <article key={trip.id} className={`relative overflow-hidden rounded-xl bg-white shadow-lg shadow-black/20 transition hover:-translate-y-1 hover:shadow-xl ${trip.featured ? 'ring-2 ring-[#FFB347] shadow-[0_0_26px_rgba(255,179,71,0.42)] motion-safe:animate-[featuredGlow_3s_ease-in-out_infinite]' : ''}`}>
               {trip.featured && <div className="absolute inset-x-0 top-0 z-20 bg-gradient-to-r from-[#FF8C42] via-[#FFD166] to-[#FF8C42] px-4 py-2 text-center text-xs font-black uppercase tracking-[0.18em] text-[#10213f]">Programme prioritaire</div>}
               {showExpired && isTripExpired(trip) && <div className="absolute right-3 top-3 z-30 rounded-full bg-slate-950/85 px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#FFD27A] shadow-lg">Programme archivé</div>}
-              <div className={`group relative h-72 w-full bg-[#f6f1e8] md:h-80 ${trip.featured ? 'pt-7' : ''}`}>
+              <div className={`group relative h-52 w-full bg-[#f6f1e8] md:h-56 ${trip.featured ? 'pt-7' : ''}`}>
                 <button type="button" className="absolute inset-0 block h-full w-full" onClick={() => setSelectedDetails(trip)} aria-label={`Voir les détails de ${trip.title}`}>
                   <img src={trip.image} alt={`Affiche du voyage ${trip.title}`} className="h-full w-full object-contain transition duration-500 group-hover:scale-[1.02]" />
                   <span className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full bg-slate-950/75 px-3 py-1.5 text-xs font-bold text-white"><MapPin size={13} aria-hidden="true" />{trip.destination}</span>
@@ -643,21 +643,21 @@ export default function OrganizedTrips() {
                 </button>
               </div>
 
-              <div className="p-5">
-                <h3 className="min-h-[3.5rem] font-['Playfair_Display'] text-2xl font-bold leading-tight text-slate-900">{trip.title}</h3>
-                <p className="mt-3 line-clamp-3 text-sm leading-6 text-slate-600">{trip.description}</p>
-                <div className="mt-4 flex items-start gap-2 text-sm font-semibold text-[#d86d2d]"><CalendarDays size={17} className="mt-0.5 shrink-0" aria-hidden="true" /><span>{trip.dates}</span></div>
-                <p className="mt-3 text-lg font-extrabold text-[#10213f]">{trip.price}</p>
+              <div className="p-3.5">
+                <h3 className="min-h-[3rem] font-['Playfair_Display'] text-xl font-bold leading-tight text-slate-900">{trip.title}</h3>
+                <p className="mt-2 line-clamp-3 text-xs leading-5 text-slate-600">{trip.description}</p>
+                <div className="mt-3 flex items-start gap-1.5 text-xs font-semibold text-[#d86d2d]"><CalendarDays size={15} className="mt-0.5 shrink-0" aria-hidden="true" /><span>{trip.dates}</span></div>
+                <p className="mt-2 text-base font-extrabold text-[#10213f]">{trip.price}</p>
 
-                <ul className="mt-4 grid grid-cols-2 gap-x-3 gap-y-2 text-xs text-slate-600">
+                <ul className="mt-3 grid grid-cols-2 gap-x-2 gap-y-1.5 text-[11px] text-slate-600">
                   {trip.highlights.map((highlight) => <li key={highlight} className="flex items-start gap-1.5"><span className="mt-0.5 text-[#5bba39]">✓</span><span>{highlight}</span></li>)}
                 </ul>
 
-                <div className="mt-5 grid gap-3 sm:grid-cols-3">
-                  <button type="button" onClick={() => setSelectedDetails(trip)} className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#FF8C42] px-3 py-3 text-sm font-bold text-white transition hover:bg-[#eb7330] active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-[#FF8C42] focus:ring-offset-2"><Eye size={16} aria-hidden="true" />Voir détail</button>
-                  <button type="button" onClick={() => selectReservationTrip(trip.title)} className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#2E7D32] px-3 py-3 text-sm font-bold text-white transition hover:bg-[#256628] active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-[#6BFF42] focus:ring-offset-2"><Send size={16} aria-hidden="true" />Demander un devis</button>
+                <div className="mt-4 grid gap-2 sm:grid-cols-3">
+                  <button type="button" onClick={() => setSelectedDetails(trip)} className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#FF8C42] px-2 py-2.5 text-xs font-bold text-white transition hover:bg-[#eb7330] active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-[#FF8C42] focus:ring-offset-2"><Eye size={14} aria-hidden="true" />Voir détail</button>
+                  <button type="button" onClick={() => selectReservationTrip(trip.title)} className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#2E7D32] px-2 py-2.5 text-xs font-bold text-white transition hover:bg-[#256628] active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-[#6BFF42] focus:ring-offset-2"><Send size={14} aria-hidden="true" />Demander un devis</button>
                   {trip.pdfUrl ? (
-                    <a href={trip.pdfUrl} download={`${trip.id}.pdf`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#5ecb3b] px-3 py-3 text-sm font-bold text-slate-950 transition hover:bg-[#79df58] active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-[#6BFF42] focus:ring-offset-2"><Download size={16} aria-hidden="true" />Télécharger</a>
+                    <a href={trip.pdfUrl} download={`${trip.id}.pdf`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#5ecb3b] px-2 py-2.5 text-xs font-bold text-slate-950 transition hover:bg-[#79df58] active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-[#6BFF42] focus:ring-offset-2"><Download size={14} aria-hidden="true" />Télécharger</a>
                   ) : (
                     <span className="inline-flex items-center justify-center rounded-xl bg-slate-100 px-3 py-3 text-center text-xs font-bold text-slate-500">Brochure à venir</span>
                   )}

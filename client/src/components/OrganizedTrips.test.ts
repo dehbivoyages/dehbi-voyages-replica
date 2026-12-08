@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { getMoroccoDateKey, getTripShareUrl, isTripExpired, matchesTripSearch, trips } from './OrganizedTrips';
+import organizedTripsSource from './OrganizedTrips.tsx?raw';
 
 describe('OrganizedTrips expiration filtering', () => {
   it('formats the same calendar date in the Morocco timezone', () => {
@@ -130,5 +131,11 @@ describe('OrganizedTrips search and sharing', () => {
     const url = getTripShareUrl('istanbul-septembre-2026-prodv26');
     expect(url).toContain('voyage=istanbul-septembre-2026-prodv26');
     expect(url).toContain('#organized-trips');
+  });
+
+  it('uses a compact four-to-five-column catalogue layout', () => {
+    expect(organizedTripsSource).toContain('sm:grid-cols-2 md:grid-cols-4 2xl:grid-cols-5');
+    expect(organizedTripsSource).toContain('h-52 w-full');
+    expect(organizedTripsSource).toContain('md:h-56');
   });
 });
