@@ -1,4 +1,4 @@
-import { MessageCircle, X, Send } from 'lucide-react';
+import { MessageCircle, X, Send, Share2 } from 'lucide-react';
 import { useState, useRef, useEffect } from 'react';
 
 interface Message {
@@ -31,6 +31,14 @@ export default function ChatBot() {
   }, [messages]);
 
   const fallbackResponse = 'Je peux vous renseigner sur nos services, destinations, réservations et voyages organisés. Pour un prix ou une disponibilité exacte, contactez Dehbi Voyages sur WhatsApp au +212 6 63 38 10 04 ou par email à Dehbivoyages23@gmail.com.';
+
+  const handleShareOnWhatsApp = () => {
+    const transcript = messages
+      .map((message) => `${message.sender === 'user' ? 'Client' : 'Dehbi Assistant'} : ${message.text}`)
+      .join('\n\n');
+    const whatsappMessage = `Bonjour Dehbi Voyages, voici ma conversation avec Dehbi Assistant :\n\n${transcript}\n\nMerci de me répondre au sujet de ma demande.`;
+    window.open(`https://wa.me/212663381004?text=${encodeURIComponent(whatsappMessage)}`, '_blank', 'noopener,noreferrer');
+  };
 
   const handleSendMessage = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -175,6 +183,15 @@ export default function ChatBot() {
             <p className="mt-2 text-xs text-[#63805D]">
               💡 Posez des questions sur nos voyages, tarifs, réservations, etc.
             </p>
+            <button
+              type="button"
+              onClick={handleShareOnWhatsApp}
+              className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#25D366] px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#1EBE5D] focus:outline-none focus:ring-2 focus:ring-[#25D366] focus:ring-offset-2"
+              aria-label="Envoyer la conversation de Dehbi Assistant sur WhatsApp"
+            >
+              <Share2 size={16} aria-hidden="true" />
+              Envoyer la conversation sur WhatsApp
+            </button>
           </form>
         </div>
       )}

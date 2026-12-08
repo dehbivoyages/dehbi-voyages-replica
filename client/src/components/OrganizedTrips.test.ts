@@ -24,7 +24,7 @@ describe('OrganizedTrips expiration filtering', () => {
 describe('Programme selection', () => {
   it('contains the current programmes before the legacy catalogue', async () => {
     const { trips } = await import('./OrganizedTrips');
-    expect(trips).toHaveLength(25);
+    expect(trips).toHaveLength(35);
     expect(trips.map((trip) => trip.id)).toEqual([
       'omra-ramadan-direct-fevrier-2027',
       'omra-chaabane-ramadan-direct-fevrier-2027',
@@ -51,6 +51,16 @@ describe('Programme selection', () => {
       'punta-cana-ete-2026-prodv26',
       'ouzbekistan-istanbul-mai-2027-prodv26',
       'dakhla-lagon-dunes-prodv26',
+      'omra-janvier-2027-turkish-airlines',
+      'omra-chaabane-1448-janvier-2027',
+      'omra-rajab-1448-janvier-2027',
+      'omra-janvier-2027-flynas',
+      'omra-nouvelle-annee-2027',
+      'istanbul-omra-janvier-2027',
+      'programme-omra-janvier-2027',
+      'voyage-omra-janvier-2027',
+      'circuit-egypte-janvier-2027',
+      'omra-chaabane-janvier-fevrier-2027',
     ]);
     expect(trips.every((trip) => trip.image.startsWith('/manus-storage/'))).toBe(true);
     expect(trips.every((trip) => /\.(jpg|jpeg)$/i.test(trip.image))).toBe(true);
@@ -68,6 +78,21 @@ describe('Programme selection', () => {
       'omra-saoudia-15-28-dec-2026',
     ];
     expect(zipTripIds.every((id) => trips.some((trip) => trip.id === id))).toBe(true);
+    const januaryTripIds = [
+      'omra-janvier-2027-turkish-airlines',
+      'omra-chaabane-1448-janvier-2027',
+      'omra-rajab-1448-janvier-2027',
+      'omra-janvier-2027-flynas',
+      'omra-nouvelle-annee-2027',
+      'istanbul-omra-janvier-2027',
+      'programme-omra-janvier-2027',
+      'voyage-omra-janvier-2027',
+      'circuit-egypte-janvier-2027',
+      'omra-chaabane-janvier-fevrier-2027',
+    ];
+    const januaryTrips = trips.filter((trip) => januaryTripIds.includes(trip.id));
+    expect(januaryTrips).toHaveLength(10);
+    expect(januaryTrips.every((trip) => trip.price === 'Tarif sur demande')).toBe(true);
     expect(trips.filter((trip) => trip.featured).map((trip) => trip.id)).toEqual([
       'omra-ramadan-direct-fevrier-2027',
       'omra-chaabane-ramadan-direct-fevrier-2027',

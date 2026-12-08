@@ -54,6 +54,109 @@ export function getTripShareUrl(tripId: string) {
   return url.toString();
 }
 
+const januaryOmrahTrips: OrganizedTrip[] = [
+  {
+    id: 'omra-janvier-2027-turkish-airlines',
+    title: 'Omra janvier 2027 — Turkish Airlines',
+    description: 'Programme Omra de janvier 2027 présenté sur l’affiche fournie par Dehbi Voyages, avec plusieurs formules d’hébergement et d’accompagnement.',
+    dates: 'Janvier 2027 · dates et détails sur l’affiche',
+    image: '/manus-storage/public/omra-janvier-2027-affiche-01_1f5fdccb.jpeg',
+    destination: 'Moyen-Orient',
+    price: 'Tarif sur demande',
+    highlights: ['Turkish Airlines', 'Affiche détaillée du programme', 'Formules selon disponibilité', 'Réservation auprès de l’agence'],
+  },
+  {
+    id: 'omra-chaabane-1448-janvier-2027',
+    title: 'Omra Chaabane 1448 — Janvier 2027',
+    description: 'Programme spirituel Chaabane 1448 présenté dans la nouvelle sélection Omra janvier 2027 de Dehbi Voyages.',
+    dates: 'Janvier 2027 · dates et tarifs à confirmer par l’agence',
+    image: '/manus-storage/public/omra-janvier-2027-affiche-02_360dc064.jpeg',
+    destination: 'Moyen-Orient',
+    price: 'Tarif sur demande',
+    highlights: ['Programme Chaabane 1448', 'Médine et La Mecque selon formule', 'Transport selon programme', 'Accompagnement Dehbi Voyages'],
+  },
+  {
+    id: 'omra-rajab-1448-janvier-2027',
+    title: 'Omra Rajab 1448 — Janvier 2027',
+    description: 'Séjour Omra Rajab 1448 à découvrir dans l’affiche complète fournie par l’agence, avec plusieurs catégories et prestations.',
+    dates: 'Janvier 2027 · dates et détails sur l’affiche',
+    image: '/manus-storage/public/omra-janvier-2027-affiche-03_857944bd.jpeg',
+    destination: 'Moyen-Orient',
+    price: 'Tarif sur demande',
+    highlights: ['Omra Rajab 1448', 'Plusieurs formules', 'Détails visibles sur l’affiche', 'Réservation auprès de l’agence'],
+  },
+  {
+    id: 'omra-janvier-2027-flynas',
+    title: 'Omra janvier 2027 — Flynas',
+    description: 'Offre Omra de janvier 2027 avec Flynas, présentée dans la brochure visuelle transmise par Dehbi Voyages.',
+    dates: 'Janvier 2027 · dates et disponibilités à confirmer',
+    image: '/manus-storage/public/omra-janvier-2027-affiche-04_e2d2edd6.jpeg',
+    destination: 'Moyen-Orient',
+    price: 'Tarif sur demande',
+    highlights: ['Flynas', 'Médine et La Mecque', 'Options d’hébergement', 'Accompagnement de l’agence'],
+  },
+  {
+    id: 'omra-nouvelle-annee-2027',
+    title: 'Omra nouvelle année — 2027',
+    description: 'Programme Omra de nouvelle année présenté dans la série d’affiches Omra janvier 2027 de Dehbi Voyages.',
+    dates: 'Janvier 2027 · dates et détails sur l’affiche',
+    image: '/manus-storage/public/omra-janvier-2027-affiche-05_072426f6.jpeg',
+    destination: 'Moyen-Orient',
+    price: 'Tarif sur demande',
+    highlights: ['Départ 2027', 'Programme spirituel', 'Prestations selon formule', 'Demande de devis disponible'],
+  },
+  {
+    id: 'istanbul-omra-janvier-2027',
+    title: 'Istanbul & Omra — Janvier 2027',
+    description: 'Voyage combiné Istanbul et Omra présenté dans l’affiche fournie, pour associer découverte culturelle et expérience spirituelle.',
+    dates: 'Janvier 2027 · programme et dates sur l’affiche',
+    image: '/manus-storage/public/omra-janvier-2027-affiche-06_7faf9ef2.jpeg',
+    destination: 'International',
+    price: 'Tarif sur demande',
+    highlights: ['Istanbul', 'Médine et La Mecque selon programme', 'Circuit combiné', 'Réservation sur demande'],
+  },
+  {
+    id: 'programme-omra-janvier-2027',
+    title: 'Programme Omra — Janvier 2027',
+    description: 'Une nouvelle formule Omra de janvier 2027 à consulter sur l’affiche complète intégrée à la sélection Dehbi Voyages.',
+    dates: 'Janvier 2027 · dates et détails sur l’affiche',
+    image: '/manus-storage/public/omra-janvier-2027-affiche-07_bec9329b.jpeg',
+    destination: 'Moyen-Orient',
+    price: 'Tarif sur demande',
+    highlights: ['Programme détaillé', 'Formules d’hébergement', 'Transport selon offre', 'Accompagnement agence'],
+  },
+  {
+    id: 'voyage-omra-janvier-2027',
+    title: 'Voyage Omra — Janvier 2027',
+    description: 'Voyage Omra de janvier 2027 présenté dans la nouvelle collection d’affiches reçue par Dehbi Voyages.',
+    dates: 'Janvier 2027 · dates et tarifs à confirmer',
+    image: '/manus-storage/public/omra-janvier-2027-affiche-08_9933834e.jpeg',
+    destination: 'Moyen-Orient',
+    price: 'Tarif sur demande',
+    highlights: ['Voyage spirituel', 'Médine et La Mecque selon formule', 'Détails sur l’affiche', 'Demande de devis disponible'],
+  },
+  {
+    id: 'circuit-egypte-janvier-2027',
+    title: 'Circuit Égypte — Janvier 2027',
+    description: 'Circuit culturel en Égypte présent dans l’archive reçue, avec Le Caire, les pyramides et les principales étapes indiquées sur l’affiche.',
+    dates: 'Janvier 2027 · programme et disponibilité à confirmer',
+    image: '/manus-storage/public/omra-janvier-2027-affiche-09_51344f40.jpeg',
+    destination: 'International',
+    price: 'Tarif sur demande',
+    highlights: ['Le Caire et pyramides', 'Circuit culturel', 'Programme sur affiche', 'Réservation auprès de l’agence'],
+  },
+  {
+    id: 'omra-chaabane-janvier-fevrier-2027',
+    title: 'Omra Chaabane 1448 — Janvier / Février 2027',
+    description: 'Programme Omra Chaabane 1448 avec les informations détaillées visibles sur l’affiche fournie par Dehbi Voyages.',
+    dates: 'Janvier / février 2027 · dates et tarifs à confirmer',
+    image: '/manus-storage/public/omra-janvier-2027-affiche-10_be788982.jpeg',
+    destination: 'Moyen-Orient',
+    price: 'Tarif sur demande',
+    highlights: ['Chaabane 1448', 'Programme spirituel', 'Formules selon disponibilité', 'Accompagnement agence'],
+  },
+];
+
 export const trips: OrganizedTrip[] = [
   {
     id: 'omra-ramadan-direct-fevrier-2027',
@@ -356,6 +459,7 @@ export const trips: OrganizedTrip[] = [
     price: 'À partir de 5.900 DHS',
     highlights: ['Vol Royal Air Maroc', 'Pension complète', 'Transferts à Dakhla', 'Pack visites en option'],
   },
+  ...januaryOmrahTrips,
 ];
 
 export default function OrganizedTrips() {
@@ -381,7 +485,11 @@ export default function OrganizedTrips() {
     fetch('/api/trips')
       .then((response) => response.ok ? response.json() as Promise<OrganizedTrip[]> : Promise.reject(new Error('catalog_unavailable')))
       .then((remoteTrips) => {
-        if (isCurrent && Array.isArray(remoteTrips) && remoteTrips.length > 0) setCatalogTrips(remoteTrips);
+        if (isCurrent && Array.isArray(remoteTrips) && remoteTrips.length > 0) {
+          const mergedTrips = new Map(trips.map((trip) => [trip.id, trip]));
+          remoteTrips.forEach((trip) => mergedTrips.set(trip.id, trip));
+          setCatalogTrips(Array.from(mergedTrips.values()));
+        }
       })
       .catch(() => {
         // Le catalogue intégré reste disponible si l’API est momentanément indisponible.
