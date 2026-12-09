@@ -160,41 +160,65 @@ const januaryOmrahTrips: OrganizedTrip[] = [
 export const trips: OrganizedTrip[] = [
   {
     id: 'omra-ramadan-direct-fevrier-2027',
-    title: 'Omra Ramadan direct — Février 2027',
-    description: 'Programme Omra direct au départ de Tanger vers Jeddah, avec Médine, La Mecque, vol Saudia et accompagnement de Dehbi Voyages.',
-    dates: 'Du 25 Chaabane au 08 Chawwal 1448 H · Février 2027',
-    endDate: '2027-03-08',
-    image: '/manus-storage/omra-ramadan-direct-fevrier-2027_5e854d17.jpg',
+    title: 'Omra Ramadan direct — 04 février 2027',
+    description: 'Nouvelle affiche Omra Ramadan direct au départ de Tanger vers Jeddah, avec 4 nuits à Médine, séjour à La Mecque et accompagnement de Dehbi Voyages.',
+    dates: 'Du 04 février au 12 mars 2027 · départ direct Tanger–Jeddah',
+    endDate: '2027-03-12',
+    image: '/manus-storage/public/omra-ramadan-direct-04-fevrier-2027_926ea334.jpeg',
     pdfUrl: '/manus-storage/omra-ramadan-direct-fevrier-2027_defc460e.pdf',
     destination: 'Moyen-Orient',
-    price: 'À partir de 25.500 DHS',
-    highlights: ['Vol Saudia direct Tanger–Jeddah', '04 nuits à Médine', 'La Mecque pour le reste du séjour', 'Visa, transport et accompagnement'],
+    price: 'À partir de 26.000 DHS',
+    highlights: ['Vols Saudi Arabian Airlines', '04 nuits à Médine', 'La Mecque pour le reste du séjour', 'Départ direct depuis Tanger'],
     featured: true,
   },
   {
     id: 'omra-chaabane-ramadan-direct-fevrier-2027',
-    title: 'Omra Chaabane + Ramadan direct — Février 2027',
-    description: 'Séjour spirituel prolongé avec trajet direct Tanger–Jeddah–Tanger, Médine, La Mecque et plusieurs formules d’hébergement.',
-    dates: 'Du 22 Chaabane au 10 Chawwal 1448 H · Février 2027',
-    endDate: '2027-03-10',
-    image: '/manus-storage/omra-chaabane-ramadan-direct-fevrier-2027_d8c978fc.jpg',
+    title: 'Omra Chaabane + Ramadan direct — Deux Omra · Février 2027',
+    description: 'Séjour spirituel prolongé permettant deux Omra en un seul voyage, avec trajet direct Tanger–Jeddah–Tanger, Médine, La Mecque et plusieurs formules d’hébergement.',
+    dates: 'Du 30 janvier au 18 mars 2027 · deux Omra en un seul voyage',
+    endDate: '2027-03-18',
+    image: '/manus-storage/public/omra-deux-omra-30-janvier-2027_e615c743.jpeg',
     pdfUrl: '/manus-storage/omra-chaabane-ramadan-direct-fevrier-2027_4dead05f.pdf',
     destination: 'Moyen-Orient',
     price: 'À partir de 25.500 DHS',
-    highlights: ['Vol Saudia direct Tanger–Jeddah', '04 nuits à Médine', 'Médine et La Mecque', 'Transport et accompagnement inclus'],
+    highlights: ['Vol Saudia direct Tanger–Jeddah', '04 nuits à Médine', 'Deux Omra dans un seul voyage', 'Transport et accompagnement inclus'],
     featured: true,
   },
   {
     id: 'omra-ramadan-50-jours-2027',
     title: 'Omra Ramadan — 50 jours',
-    description: 'Programme Ramadan de 50 jours avec EgyptAir, départ vers Jeddah, hébergement à Médine et à La Mecque.',
+    description: 'Programme Ramadan de 50 jours avec EgyptAir, départ vers Jeddah, 4 nuits à Médine puis hébergement à La Mecque.',
     dates: 'Du 27 janvier au 20 mars 2027 · 50 jours',
     endDate: '2027-03-20',
-    image: '/manus-storage/omra-ramadan-50-jours-2027_a631e06f.jpg',
+    image: '/manus-storage/public/omra-ramadan-50-jours-2027_2235c487.jpeg',
     pdfUrl: '/manus-storage/omra-ramadan-50-jours-2027_cc84d65c.pdf',
     destination: 'Moyen-Orient',
     price: 'À partir de 25.300 DHS',
     highlights: ['EgyptAir vers Jeddah', '04 nuits à Médine', 'Hébergement à La Mecque', 'Transport et accompagnement inclus'],
+    featured: false,
+  },
+  {
+    id: 'omra-ramadan-direct-02-fevrier-2027',
+    title: 'Omra Ramadan direct — 02 février 2027',
+    description: 'Programme Omra Ramadan direct au départ de Tanger, avec Médine, La Mecque et les prestations indiquées sur la nouvelle affiche Dehbi Voyages.',
+    dates: 'Du 02 au 16 février 2027 · départ direct Tanger–Jeddah',
+    endDate: '2027-03-16',
+    image: '/manus-storage/public/omra-ramadan-direct-02-fevrier-2027_c25daa1d.jpeg',
+    destination: 'Moyen-Orient',
+    price: 'À partir de 25.500 DHS',
+    highlights: ['Vols Saudi Arabian Airlines', '04 nuits à Médine', 'La Mecque pour le reste du séjour', 'Départ direct depuis Tanger'],
+    featured: false,
+  },
+  {
+    id: 'omra-ramadan-trois-departs-2027',
+    title: 'Omra Ramadan — Trois départs 2027',
+    description: 'Programme Omra Ramadan avec trois départs au choix, vols Qatar Airways ou Emirates, 4 nuits à Médine et séjour à La Mecque.',
+    dates: 'Départs les 01, 03 et 07 février 2027 · retours en mars 2027',
+    endDate: '2027-03-14',
+    image: '/manus-storage/public/omra-ramadan-trois-departs-2027_df2dc330.jpeg',
+    destination: 'Moyen-Orient',
+    price: 'À partir de 23.900 DHS',
+    highlights: ['Qatar Airways et Emirates', '04 nuits à Médine', 'Hébergement à La Mecque', 'Trois départs au choix'],
     featured: false,
   },
   {
@@ -487,7 +511,11 @@ export default function OrganizedTrips() {
       .then((remoteTrips) => {
         if (isCurrent && Array.isArray(remoteTrips) && remoteTrips.length > 0) {
           const mergedTrips = new Map(trips.map((trip) => [trip.id, trip]));
-          remoteTrips.forEach((trip) => mergedTrips.set(trip.id, trip));
+          remoteTrips.forEach((trip) => {
+            // Les offres définies dans le catalogue livré restent prioritaires ;
+            // l’API complète uniquement les programmes ajoutés côté base.
+            if (!mergedTrips.has(trip.id)) mergedTrips.set(trip.id, trip);
+          });
           setCatalogTrips(Array.from(mergedTrips.values()));
         }
       })

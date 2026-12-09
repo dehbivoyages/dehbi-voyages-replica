@@ -25,11 +25,13 @@ describe('OrganizedTrips expiration filtering', () => {
 describe('Programme selection', () => {
   it('contains the current programmes before the legacy catalogue', async () => {
     const { trips } = await import('./OrganizedTrips');
-    expect(trips).toHaveLength(35);
+    expect(trips).toHaveLength(37);
     expect(trips.map((trip) => trip.id)).toEqual([
       'omra-ramadan-direct-fevrier-2027',
       'omra-chaabane-ramadan-direct-fevrier-2027',
       'omra-ramadan-50-jours-2027',
+      'omra-ramadan-direct-02-fevrier-2027',
+      'omra-ramadan-trois-departs-2027',
       'vietnam-merveilles-decembre-2026',
       'istanbul-novembre-decembre-2026',
       'istanbul-nouvel-an-2026-2027',
@@ -70,6 +72,23 @@ describe('Programme selection', () => {
       endDate: '2027-01-01',
       image: '/manus-storage/public/istanbul-nouvel-an-2026-2027_96dc06fc.jpeg',
       destination: 'International',
+    });
+    expect(trips.find((trip) => trip.id === 'omra-ramadan-direct-fevrier-2027')).toMatchObject({
+      dates: 'Du 04 février au 12 mars 2027 · départ direct Tanger–Jeddah',
+      endDate: '2027-03-12',
+      image: '/manus-storage/public/omra-ramadan-direct-04-fevrier-2027_926ea334.jpeg',
+      price: 'À partir de 26.000 DHS',
+    });
+    expect(trips.find((trip) => trip.id === 'omra-ramadan-50-jours-2027')?.image).toBe('/manus-storage/public/omra-ramadan-50-jours-2027_2235c487.jpeg');
+    expect(trips.find((trip) => trip.id === 'omra-ramadan-direct-02-fevrier-2027')).toMatchObject({
+      endDate: '2027-03-16',
+      image: '/manus-storage/public/omra-ramadan-direct-02-fevrier-2027_c25daa1d.jpeg',
+    });
+    expect(trips.find((trip) => trip.id === 'omra-ramadan-trois-departs-2027')).toMatchObject({
+      dates: 'Départs les 01, 03 et 07 février 2027 · retours en mars 2027',
+      endDate: '2027-03-14',
+      image: '/manus-storage/public/omra-ramadan-trois-departs-2027_df2dc330.jpeg',
+      price: 'À partir de 23.900 DHS',
     });
     const zipTripIds = [
       'omra-rajab-24-dec-2026-6-jan-2027',
